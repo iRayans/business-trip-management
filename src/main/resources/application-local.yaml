@@ -1,0 +1,12 @@
+spring:
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/business_trip
+    username: postgres
+    password: password
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
