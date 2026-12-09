@@ -10,7 +10,6 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 import java.time.Instant;
-import java.util.UUID;
 
 @Entity
 @Table(name = "trip_assignments")
@@ -19,20 +18,19 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TripAssignment {
+    @EmbeddedId
+    private EmployeeBusinessTripId id;
 
-    @Id
-    @Column(name = "id", updatable = false, nullable = false)
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
-
+    @MapsId("employeeId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "employee_id", nullable = false)
     private Employee employee;
 
+    @MapsId("businessTripId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "business_trip_id", nullable = false)
     private BusinessTrip businessTrip;
-
+    
     @CreatedDate
     @Column(name = "created_at", updatable = false, nullable = false)
     private Instant createdAt;

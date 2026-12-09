@@ -1,0 +1,45 @@
+package com.rayandev.businesstrip.controllers;
+
+import com.rayandev.businesstrip.dtos.CreateEmployeeRequestDto;
+import com.rayandev.businesstrip.dtos.EmployeeResponseDto;
+import com.rayandev.businesstrip.dtos.UpdateEmployeeRequestDto;
+import com.rayandev.businesstrip.services.EmployeeService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/v1/employees")
+@RequiredArgsConstructor
+public class EmployeeController {
+
+    private final EmployeeService employeeService;
+
+    @PostMapping
+    public ResponseEntity<EmployeeResponseDto> createEmployee(@Valid @RequestBody CreateEmployeeRequestDto createEmployeeRequestDto) {
+        EmployeeResponseDto employee = employeeService.createEmployee(createEmployeeRequestDto);
+
+        return new ResponseEntity<>(employee, HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public ResponseEntity<Page<EmployeeResponseDto>> getEmployees(Pageable pageable) {
+        return ResponseEntity.ok(employeeService.getEmployees(pageable));
+    }
+
+    @GetMapping("/{empId}")
+    public ResponseEntity<EmployeeResponseDto> getEmployee(@PathVariable UUID empId) {
+        return ResponseEntity.ok(employeeService.getEmployee(empId));
+    }
+
+    @PutMapping("/{empId}")
+    public ResponseEntity<EmployeeResponseDto> updateEmployee(@Valid @RequestBody UpdateEmployeeRequestDto requestDto, @PathVariable UUID empId) {
+        return ResponseEntity.ok(employeeService.updateEmployee(empId, requestDto));
+    }
+}
