@@ -25,12 +25,15 @@ public class UpdateBusinessTripRequestDto {
 
     @NotNull(message = "Type is required")
     private BusinessTripTypeEnum type;
-    
+
     private String purpose;
 
-    @NotNull(message = "Start date is required")
+    
     private LocalDate startDate;
 
-    @NotNull(message = "End date is required")
     private LocalDate endDate;
+
+    private LocalDate actualStartDate;
+
+    private LocalDate actualEndDate;
 }

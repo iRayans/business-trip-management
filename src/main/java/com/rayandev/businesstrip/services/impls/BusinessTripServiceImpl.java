@@ -1,8 +1,6 @@
 package com.rayandev.businesstrip.services.impls;
 
-import com.rayandev.businesstrip.dtos.BusinessTripResponseDto;
-import com.rayandev.businesstrip.dtos.CreateBusinessTripRequestDto;
-import com.rayandev.businesstrip.dtos.UpdateBusinessTripRequestDto;
+import com.rayandev.businesstrip.dtos.*;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
 import com.rayandev.businesstrip.excpetions.BusinessTripNotFoundException;
@@ -31,6 +29,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
         BusinessTrip businessTrip = businessTripMapper.toEntity(createBusinessTripRequestDto);
         businessTrip.setStatus(BusinessTripStatusEnum.SCHEDULED);
         validateTripDates(createBusinessTripRequestDto.getStartDate(), createBusinessTripRequestDto.getEndDate());
+
 
         BusinessTrip savedTrip = businessTripRepository.save(businessTrip);
         return businessTripMapper.toDto(savedTrip);
@@ -69,6 +68,41 @@ public class BusinessTripServiceImpl implements BusinessTripService {
         return businessTripMapper.toDto(existingTrip);
     }
 
+    @Override
+    @Transactional
+    public void startTrip(UUID id, StartBusinessTripRequestDto dto) {
+        BusinessTrip businessTrip = getBusinessTrip(id);
+
+        if (businessTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
+            throw new InvalidTripStatusException(
+                    "Only scheduled trips can be started"
+            );
+        }
+
+        businessTrip.setActualStartDate(dto.getActualStartDate());
+        businessTrip.setStatus(BusinessTripStatusEnum.IN_PROGRESS);
+    }
+
+    @Override
+    @Transactional
+    public void completeTrip(UUID id, CompleteBusinessTripRequestDto dto) {
+        BusinessTrip businessTrip = getBusinessTrip(id);
+
+        if (businessTrip.getStatus() != BusinessTripStatusEnum.IN_PROGRESS) {
+            throw new InvalidTripStatusException(
+                    "Only in-progress trips can be completed"
+            );
+        }
+
+        validateTripDates(
+                businessTrip.getActualStartDate(),
+                dto.getActualEndDate()
+        );
+
+        businessTrip.setActualEndDate(dto.getActualEndDate());
+        businessTrip.setStatus(BusinessTripStatusEnum.COMPLETED);
+    }
+
     private BusinessTrip getBusinessTrip(UUID id) {
 
         return businessTripRepository.findById(id)
@@ -77,7 +111,8 @@ public class BusinessTripServiceImpl implements BusinessTripService {
     }
 
     private void validateTripDates(LocalDate startDate, LocalDate endDate) {
-        if (endDate.isBefore(startDate)) {
+        if (startDate != null && endDate != null
+                && endDate.isBefore(startDate)) {
             throw new InvalidTripDateException(
                     "End date cannot be before start date"
             );

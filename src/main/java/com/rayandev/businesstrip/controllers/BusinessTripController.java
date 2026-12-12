@@ -1,8 +1,6 @@
 package com.rayandev.businesstrip.controllers;
 
-import com.rayandev.businesstrip.dtos.BusinessTripResponseDto;
-import com.rayandev.businesstrip.dtos.CreateBusinessTripRequestDto;
-import com.rayandev.businesstrip.dtos.UpdateBusinessTripRequestDto;
+import com.rayandev.businesstrip.dtos.*;
 import com.rayandev.businesstrip.services.BusinessTripService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -48,4 +46,18 @@ public class BusinessTripController {
                 businessTripService.updateBusinessTrip(id, dto)
         );
     }
+
+    @PatchMapping("/trips/{id}/start")
+    public ResponseEntity<Void> startBusinessTrip(@PathVariable UUID id, @Valid @RequestBody StartBusinessTripRequestDto dto) {
+        businessTripService.startTrip(id, dto);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/trips/{id}/complete")
+    public ResponseEntity<Void> completeBusinessTrip(@PathVariable UUID id, @Valid @RequestBody CompleteBusinessTripRequestDto dto) {
+        businessTripService.completeTrip(id, dto);
+        return ResponseEntity.noContent().build();
+    }
+
+
 }

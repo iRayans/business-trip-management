@@ -24,8 +24,6 @@ public class CreateBusinessTripRequestDto {
     @NotNull(message = "Trip type is required")
     private BusinessTripTypeEnum type;
     private String purpose;
-    @NotNull(message = "Start date is required")
     private LocalDate startDate;
-    @NotNull(message = "End date is required")
     private LocalDate endDate;
 }

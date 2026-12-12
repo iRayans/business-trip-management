@@ -22,6 +22,8 @@ public class BusinessTripResponseDto {
     private String purpose;
     private LocalDate startDate;
     private LocalDate endDate;
+    private LocalDate actualStartDate;
+    private LocalDate actualEndDate;
     private Instant createdAt;
     private Instant updatedAt;
 }

@@ -1,8 +1,6 @@
 package com.rayandev.businesstrip.services;
 
-import com.rayandev.businesstrip.dtos.BusinessTripResponseDto;
-import com.rayandev.businesstrip.dtos.CreateBusinessTripRequestDto;
-import com.rayandev.businesstrip.dtos.UpdateBusinessTripRequestDto;
+import com.rayandev.businesstrip.dtos.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -16,7 +14,10 @@ public interface BusinessTripService {
 
     BusinessTripResponseDto getBusinessTripById(UUID id);
 
-    BusinessTripResponseDto updateBusinessTrip(
-            UUID id, UpdateBusinessTripRequestDto dto);
+    BusinessTripResponseDto updateBusinessTrip(UUID id, UpdateBusinessTripRequestDto dto);
+
+    void startTrip(UUID id, StartBusinessTripRequestDto dto);
+
+    void completeTrip(UUID id, CompleteBusinessTripRequestDto dto);
 
 }
