@@ -39,9 +39,9 @@ public class BusinessTrip {
 
     @Column(name = "status", nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
-    private BusinessTripStatusEnum status = BusinessTripStatusEnum.SCHEDULED;
+    private BusinessTripStatusEnum status;
 
-    @Column(name = "purpose", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "purpose", columnDefinition = "TEXT")
     private String purpose;
 
     @Column(name = "start_date", nullable = false)

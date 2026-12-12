@@ -1,15 +1,17 @@
 package com.rayandev.businesstrip.controllers;
 
-import com.rayandev.businesstrip.excpetions.EmployeeAlreadyExistsException;
-import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
+import com.rayandev.businesstrip.excpetions.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import tools.jackson.databind.exc.InvalidFormatException;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,6 +29,51 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ProblemDetail> handleEmployeeNotFoundExceptionException(EmployeeNotFoundException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         return new ResponseEntity<>(problem, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(BusinessTripNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleBusinessTripNotFoundException(BusinessTripNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(InvalidTripDateException.class)
+    public ResponseEntity<ProblemDetail> handleInvalidTripDateException(InvalidTripDateException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(InvalidTripStatusException.class)
+    public ResponseEntity<ProblemDetail> handleInvalidTripStatusException(InvalidTripStatusException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
+    }
+
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ProblemDetail> handleHttpMessageNotReadableException(
+            HttpMessageNotReadableException ex) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Malformed JSON or invalid field value"
+        );
+
+        problem.setTitle("Invalid request body");
+
+        if (ex.getCause() instanceof InvalidFormatException cause) {
+            Class<?> targetType = cause.getTargetType();
+
+            if (targetType != null && targetType.isEnum()) {
+                String allowedValues =
+                        Arrays.toString(targetType.getEnumConstants());
+
+                problem.setDetail("Invalid enum value");
+                problem.setProperty("allowedValues", allowedValues);
+            }
+        }
+
+        return ResponseEntity.badRequest().body(problem);
     }
 
 
