@@ -104,7 +104,6 @@ public class BusinessTripServiceImpl implements BusinessTripService {
     }
 
     private BusinessTrip getBusinessTrip(UUID id) {
-
         return businessTripRepository.findById(id)
                 .orElseThrow(() -> new BusinessTripNotFoundException("BusinessTrip not found"));
 

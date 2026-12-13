@@ -1,9 +1,11 @@
 package com.rayandev.businesstrip.controllers;
 
 import com.rayandev.businesstrip.dtos.CreateEmployeeRequestDto;
+import com.rayandev.businesstrip.dtos.EmployeeAllowanceResponseDto;
 import com.rayandev.businesstrip.dtos.EmployeeResponseDto;
 import com.rayandev.businesstrip.dtos.UpdateEmployeeRequestDto;
 import com.rayandev.businesstrip.services.EmployeeService;
+import com.rayandev.businesstrip.services.impls.EmployeeAllowanceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -20,6 +22,7 @@ import java.util.UUID;
 public class EmployeeController {
 
     private final EmployeeService employeeService;
+    private final EmployeeAllowanceService employeeAllowanceService;
 
     @PostMapping
     public ResponseEntity<EmployeeResponseDto> createEmployee(@Valid @RequestBody CreateEmployeeRequestDto createEmployeeRequestDto) {
@@ -41,5 +44,19 @@ public class EmployeeController {
     @PutMapping("/{empId}")
     public ResponseEntity<EmployeeResponseDto> updateEmployee(@Valid @RequestBody UpdateEmployeeRequestDto requestDto, @PathVariable UUID empId) {
         return ResponseEntity.ok(employeeService.updateEmployee(empId, requestDto));
+    }
+
+
+    @GetMapping("/{employeeId}/allowance")
+    public ResponseEntity<EmployeeAllowanceResponseDto> getEmployeeAllwoance(@PathVariable UUID employeeId, @RequestParam(required = false) Integer year) {
+        if (year == null) {
+            return ResponseEntity.ok(
+                    employeeAllowanceService.getAnnualAllowance(employeeId)
+            );
+        }
+
+        return ResponseEntity.ok(
+                employeeAllowanceService.getAnnualAllowance(employeeId, year)
+        );
     }
 }

@@ -47,13 +47,13 @@ public class BusinessTripController {
         );
     }
 
-    @PatchMapping("/trips/{id}/start")
+    @PatchMapping("/{id}/start")
     public ResponseEntity<Void> startBusinessTrip(@PathVariable UUID id, @Valid @RequestBody StartBusinessTripRequestDto dto) {
         businessTripService.startTrip(id, dto);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/trips/{id}/complete")
+    @PatchMapping("/{id}/complete")
     public ResponseEntity<Void> completeBusinessTrip(@PathVariable UUID id, @Valid @RequestBody CompleteBusinessTripRequestDto dto) {
         businessTripService.completeTrip(id, dto);
         return ResponseEntity.noContent().build();

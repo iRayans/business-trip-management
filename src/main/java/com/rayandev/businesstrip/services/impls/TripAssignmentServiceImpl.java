@@ -31,9 +31,6 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
     private final TripAssignmentMapper tripAssignmentMapper;
 
 
-    private static final int ANNUAL_ALLOWANCE = 60;
-
-
     @Override
     @Transactional
     public void assignTrip(CreateTripAssignmentRequestDto requestDto) {
