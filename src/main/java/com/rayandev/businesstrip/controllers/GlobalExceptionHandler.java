@@ -37,6 +37,12 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(problem, HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(TripAssignmentNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleAssignmentDoesNotExistException(TripAssignmentNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.NOT_FOUND);
+    }
+
     @ExceptionHandler(InvalidTripDateException.class)
     public ResponseEntity<ProblemDetail> handleInvalidTripDateException(InvalidTripDateException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
@@ -45,6 +51,18 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvalidTripStatusException.class)
     public ResponseEntity<ProblemDetail> handleInvalidTripStatusException(InvalidTripStatusException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(TripAssignmentAlreadyExistsException.class)
+    public ResponseEntity<ProblemDetail> handleTripAssignmentAlreadyExistsException(TripAssignmentAlreadyExistsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(EmployeeNotActiveException.class)
+    public ResponseEntity<ProblemDetail> handleEmployeeNotActiveException(EmployeeNotActiveException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
     }

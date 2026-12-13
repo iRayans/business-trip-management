@@ -9,12 +9,16 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface EmployeeMapper {
 
     Employee toEntity(CreateEmployeeRequestDto dto);
 
     EmployeeResponseDto toDto(Employee employee);
+
+    List<EmployeeResponseDto> toDtoList(List<Employee> employee);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "employeeNumber", ignore = true)
