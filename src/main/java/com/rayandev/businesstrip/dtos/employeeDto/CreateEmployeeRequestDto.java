@@ -11,8 +11,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CreateEmployeeRequestDto {
-    @NotBlank(message = "Employee Number is required")
-    @Size(max = 50)
+    @NotBlank
+    @Pattern(regexp = "[0-9]{4}", message = "Employee number must contain exactly 4 digits")
     private String employeeNumber;
     @NotBlank(message = "First name is required")
     @Size(max = 100)

@@ -47,10 +47,10 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
             throw new EmployeeNotActiveException("Inactive employee found");
         }
 
-//        if (businessTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
-//            throw new InvalidTripStatusException(
-//                    "Employees can only be assigned to scheduled trips");
-//        }
+        if (businessTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
+            throw new InvalidTripStatusException(
+                    "Employees can only be assigned to scheduled trips");
+        }
 
         List<TripAssignment> assignments = new ArrayList<>();
 

@@ -26,10 +26,12 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public EmployeeResponseDto createEmployee(CreateEmployeeRequestDto employeeDto) {
+        String employeeNumber = "EMP-" + employeeDto.getEmployeeNumber();
         if (employeeRepository.existsByEmployeeNumber(employeeDto.getEmployeeNumber())) {
             throw new EmployeeAlreadyExistsException("Employee already exists");
         }
         Employee employee = employeeMapper.toEntity(employeeDto);
+        employee.setEmployeeNumber(employeeNumber);
         employeeRepository.save(employee);
         return employeeMapper.toDto(employee);
     }
