@@ -8,6 +8,10 @@ app:
     bootstrap-enabled: ${ADMIN_BOOTSTRAP_ENABLED:false}
     username: ${ADMIN_USERNAME:}
     password: ${ADMIN_PASSWORD:}
+  jwt:
+    private-key: ${JWT_PRIVATE_KEY_PATH:file:./keys/private.pem}
+    public-key: ${JWT_PUBLIC_KEY_PATH:file:./keys/public.pem}
+
   jpa:
     hibernate:
       ddl-auto: validate
