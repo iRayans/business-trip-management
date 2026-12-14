@@ -3,7 +3,11 @@ spring:
     default: local
   application:
     name: business-trip-management
-
+app:
+  admin:
+    bootstrap-enabled: ${ADMIN_BOOTSTRAP_ENABLED:false}
+    username: ${ADMIN_USERNAME:}
+    password: ${ADMIN_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: validate
