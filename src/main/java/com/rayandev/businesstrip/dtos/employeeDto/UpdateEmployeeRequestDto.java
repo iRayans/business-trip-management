@@ -1,4 +1,4 @@
-package com.rayandev.businesstrip.dtos;
+package com.rayandev.businesstrip.dtos.employeeDto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

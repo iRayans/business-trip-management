@@ -1,9 +1,6 @@
 package com.rayandev.businesstrip.controllers;
 
-import com.rayandev.businesstrip.dtos.CreateEmployeeRequestDto;
-import com.rayandev.businesstrip.dtos.EmployeeAllowanceResponseDto;
-import com.rayandev.businesstrip.dtos.EmployeeResponseDto;
-import com.rayandev.businesstrip.dtos.UpdateEmployeeRequestDto;
+import com.rayandev.businesstrip.dtos.employeeDto.*;
 import com.rayandev.businesstrip.services.EmployeeService;
 import com.rayandev.businesstrip.services.impls.EmployeeAllowanceService;
 import jakarta.validation.Valid;
@@ -57,6 +54,17 @@ public class EmployeeController {
 
         return ResponseEntity.ok(
                 employeeAllowanceService.getAnnualAllowance(employeeId, year)
+        );
+    }
+
+    @GetMapping("/{employeeId}/trips")
+    public ResponseEntity<EmployeeTripHistoryResponseDto> getEmployeeTripHistory(
+            @PathVariable UUID employeeId,
+            Pageable pageable) {
+
+        return ResponseEntity.ok(
+                employeeAllowanceService.getEmployeeAllowanceHistory(
+                        employeeId, pageable)
         );
     }
 }

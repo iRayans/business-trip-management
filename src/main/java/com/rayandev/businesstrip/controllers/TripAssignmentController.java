@@ -1,7 +1,7 @@
 package com.rayandev.businesstrip.controllers;
 
-import com.rayandev.businesstrip.dtos.CreateTripAssignmentRequestDto;
-import com.rayandev.businesstrip.dtos.EmployeesAssignedToTripDto;
+import com.rayandev.businesstrip.dtos.TripAssignmentDto.CreateTripAssignmentRequestDto;
+import com.rayandev.businesstrip.dtos.employeeDto.EmployeesAssignedToTripDto;
 import com.rayandev.businesstrip.services.TripAssignmentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

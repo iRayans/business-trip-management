@@ -1,6 +1,6 @@
 package com.rayandev.businesstrip.services;
 
-import com.rayandev.businesstrip.dtos.*;
+import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

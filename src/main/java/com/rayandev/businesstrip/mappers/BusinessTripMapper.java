@@ -1,8 +1,8 @@
 package com.rayandev.businesstrip.mappers;
 
-import com.rayandev.businesstrip.dtos.BusinessTripResponseDto;
-import com.rayandev.businesstrip.dtos.CreateBusinessTripRequestDto;
-import com.rayandev.businesstrip.dtos.UpdateBusinessTripRequestDto;
+import com.rayandev.businesstrip.dtos.businessTripDto.BusinessTripResponseDto;
+import com.rayandev.businesstrip.dtos.businessTripDto.CreateBusinessTripRequestDto;
+import com.rayandev.businesstrip.dtos.businessTripDto.UpdateBusinessTripRequestDto;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -24,4 +24,5 @@ public interface BusinessTripMapper {
             UpdateBusinessTripRequestDto dto,
             @MappingTarget BusinessTrip businessTrip
     );
+
 }

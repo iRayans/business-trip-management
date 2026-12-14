@@ -1,11 +1,16 @@
 package com.rayandev.businesstrip.services.impls;
 
-import com.rayandev.businesstrip.dtos.EmployeeAllowanceResponseDto;
+import com.rayandev.businesstrip.dtos.employeeDto.EmployeeAllowanceResponseDto;
+import com.rayandev.businesstrip.dtos.employeeDto.EmployeeTripHistoryResponseDto;
+import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
+import com.rayandev.businesstrip.mappers.BusinessTripMapper;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.TripAssignmentRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -19,7 +24,7 @@ public class EmployeeAllowanceService {
 
     private final TripAssignmentRepository tripAssignmentRepository;
     private final EmployeeRepository employeeRepository;
-
+    private final BusinessTripMapper businessTripMapper;
 
     private static final int ANNUAL_ALLOWANCE = 60;
 
@@ -47,6 +52,20 @@ public class EmployeeAllowanceService {
     public EmployeeAllowanceResponseDto getAnnualAllowance(UUID employeeId) {
         int year = Year.now(ZoneId.of("Asia/Riyadh")).getValue();
         return getAnnualAllowance(employeeId, year);
+    }
+
+    public EmployeeTripHistoryResponseDto getEmployeeAllowanceHistory(UUID employeeId, Pageable pageable) {
+
+        Employee employee = findEmployeeById(employeeId);
+
+        Page<BusinessTrip> businessTrips =
+                tripAssignmentRepository.findBusinessTripsByEmployeeId(
+                        employeeId, pageable);
+
+        return new EmployeeTripHistoryResponseDto(
+                employee.getId(),
+                businessTrips.map(businessTripMapper::toDto)
+        );
     }
 
     private Employee findEmployeeById(UUID id) {

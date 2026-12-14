@@ -1,6 +1,6 @@
 package com.rayandev.businesstrip.services.impls;
 
-import com.rayandev.businesstrip.dtos.*;
+import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
 import com.rayandev.businesstrip.excpetions.BusinessTripNotFoundException;

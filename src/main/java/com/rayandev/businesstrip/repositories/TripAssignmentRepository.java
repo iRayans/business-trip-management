@@ -1,8 +1,11 @@
 package com.rayandev.businesstrip.repositories;
 
+import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.entites.EmployeeBusinessTripId;
 import com.rayandev.businesstrip.entites.TripAssignment;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -22,6 +25,14 @@ public interface TripAssignmentRepository extends JpaRepository<TripAssignment, 
             WHERE t.businessTrip.id = :businessTripId
             """)
     List<Employee> findEmployeesByBusinessTripId(@Param("businessTripId") UUID businessTripId);
+
+    @Query("""
+            SELECT b
+            FROM TripAssignment t
+            JOIN t.businessTrip b
+            WHERE t.employee.id = :employeeId
+            """)
+    Page<BusinessTrip> findBusinessTripsByEmployeeId(@Param("employeeId") UUID employeeId, Pageable pageable);
 
 
     @Query(value = """

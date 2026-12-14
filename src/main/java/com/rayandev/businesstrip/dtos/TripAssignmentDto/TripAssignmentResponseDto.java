@@ -1,4 +1,4 @@
-package com.rayandev.businesstrip.dtos;
+package com.rayandev.businesstrip.dtos.TripAssignmentDto;
 
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
 import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;

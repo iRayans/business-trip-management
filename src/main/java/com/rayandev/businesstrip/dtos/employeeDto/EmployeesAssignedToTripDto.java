@@ -1,5 +1,6 @@
-package com.rayandev.businesstrip.dtos;
+package com.rayandev.businesstrip.dtos.employeeDto;
 
+import com.rayandev.businesstrip.dtos.businessTripDto.BusinessTripResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

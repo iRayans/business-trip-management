@@ -1,8 +1,8 @@
 package com.rayandev.businesstrip.services;
 
-import com.rayandev.businesstrip.dtos.CreateEmployeeRequestDto;
-import com.rayandev.businesstrip.dtos.EmployeeResponseDto;
-import com.rayandev.businesstrip.dtos.UpdateEmployeeRequestDto;
+import com.rayandev.businesstrip.dtos.employeeDto.CreateEmployeeRequestDto;
+import com.rayandev.businesstrip.dtos.employeeDto.EmployeeResponseDto;
+import com.rayandev.businesstrip.dtos.employeeDto.UpdateEmployeeRequestDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

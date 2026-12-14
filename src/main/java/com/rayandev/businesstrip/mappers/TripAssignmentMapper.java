@@ -1,6 +1,6 @@
 package com.rayandev.businesstrip.mappers;
 
-import com.rayandev.businesstrip.dtos.EmployeesAssignedToTripDto;
+import com.rayandev.businesstrip.dtos.employeeDto.EmployeesAssignedToTripDto;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.Employee;
 import org.mapstruct.Mapper;

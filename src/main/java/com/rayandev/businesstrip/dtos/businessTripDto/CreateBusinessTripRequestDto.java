@@ -1,4 +1,5 @@
-package com.rayandev.businesstrip.dtos;
+package com.rayandev.businesstrip.dtos.businessTripDto;
+
 
 import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
 import jakarta.validation.constraints.NotBlank;
@@ -13,27 +14,16 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class UpdateBusinessTripRequestDto {
-
-    @NotBlank(message = "Name is required")
+public class CreateBusinessTripRequestDto {
+    @NotBlank(message = "name is required")
     @Size(max = 50)
     private String name;
-
     @NotBlank(message = "Destination is required")
     @Size(max = 255)
     private String destination;
-
-    @NotNull(message = "Type is required")
+    @NotNull(message = "Trip type is required")
     private BusinessTripTypeEnum type;
-
     private String purpose;
-
-    
     private LocalDate startDate;
-
     private LocalDate endDate;
-
-    private LocalDate actualStartDate;
-
-    private LocalDate actualEndDate;
 }

@@ -1,6 +1,6 @@
 package com.rayandev.businesstrip.controllers;
 
-import com.rayandev.businesstrip.dtos.*;
+import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import com.rayandev.businesstrip.services.BusinessTripService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
