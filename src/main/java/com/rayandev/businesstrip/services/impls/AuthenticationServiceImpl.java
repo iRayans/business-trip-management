@@ -39,7 +39,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
                 .audience(List.of("business-trip-api"))
                 .subject(authentication.getName())
                 .issuedAt(now)
-                .expiresAt(now.plus(1, ChronoUnit.HOURS))
+                .expiresAt(now.plus(5, ChronoUnit.HOURS))
                 .claim("roles", roles)
                 .build();
 

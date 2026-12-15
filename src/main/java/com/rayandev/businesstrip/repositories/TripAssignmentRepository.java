@@ -4,6 +4,7 @@ import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.entites.EmployeeBusinessTripId;
 import com.rayandev.businesstrip.entites.TripAssignment;
+import com.rayandev.businesstrip.repositories.projections.AllowanceStatisticsProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -54,4 +55,34 @@ public interface TripAssignmentRepository extends JpaRepository<TripAssignment, 
     );
 
 
+    @Query(value = """
+            WITH employee_consumption AS (
+                SELECT
+                    t.employee_id,
+                    SUM(
+                        LEAST(b.actual_end_date, :yearEnd)
+                        - GREATEST(b.actual_start_date, :yearStart)
+                        + 1
+                    ) AS total_consumed_days
+                FROM business_trips b
+                JOIN trip_assignments t ON t.business_trip_id = b.id
+                WHERE b.status = 'COMPLETED'
+                  AND b.actual_start_date <= :yearEnd
+                  AND b.actual_end_date >= :yearStart
+                GROUP BY t.employee_id
+            )
+            SELECT
+                COUNT(*) FILTER (
+                    WHERE total_consumed_days = :annualAllowance
+                ) AS "exhaustedAllowance",
+                COUNT(*) FILTER (
+                    WHERE total_consumed_days > :annualAllowance
+                ) AS "exceededAllowance"
+            FROM employee_consumption
+            """, nativeQuery = true)
+    AllowanceStatisticsProjection getAllowanceStatistics(
+            @Param("yearStart") LocalDate yearStart,
+            @Param("yearEnd") LocalDate yearEnd,
+            @Param("annualAllowance") int annualAllowance
+    );
 }

@@ -1,4 +1,4 @@
-package com.rayandev.businesstrip.dtos;
+package com.rayandev.businesstrip.dtos.authDto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;

@@ -1,7 +1,7 @@
 package com.rayandev.businesstrip.controllers;
 
-import com.rayandev.businesstrip.dtos.LoginRequestDto;
-import com.rayandev.businesstrip.dtos.LoginResponseDto;
+import com.rayandev.businesstrip.dtos.authDto.LoginRequestDto;
+import com.rayandev.businesstrip.dtos.authDto.LoginResponseDto;
 import com.rayandev.businesstrip.services.AuthenticationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
