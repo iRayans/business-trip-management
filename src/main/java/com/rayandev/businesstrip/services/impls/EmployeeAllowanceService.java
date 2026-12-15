@@ -15,8 +15,10 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.Year;
-import java.time.ZoneId;
 import java.util.UUID;
+
+import static com.rayandev.businesstrip.constants.BusinessConstants.ANNUAL_ALLOWANCE;
+import static com.rayandev.businesstrip.constants.BusinessConstants.BUSINESS_ZONE;
 
 @Service
 @RequiredArgsConstructor
@@ -26,11 +28,10 @@ public class EmployeeAllowanceService {
     private final EmployeeRepository employeeRepository;
     private final BusinessTripMapper businessTripMapper;
 
-    private static final int ANNUAL_ALLOWANCE = 60;
-
 
     public EmployeeAllowanceResponseDto getAnnualAllowance(UUID employeeId, int year) {
         Employee employee = findEmployeeById(employeeId);
+
 
         LocalDate startDate = LocalDate.of(year, 1, 1);
         LocalDate endDate = LocalDate.of(year, 12, 31);
@@ -48,9 +49,8 @@ public class EmployeeAllowanceService {
         return responseDto;
     }
 
-
     public EmployeeAllowanceResponseDto getAnnualAllowance(UUID employeeId) {
-        int year = Year.now(ZoneId.of("Asia/Riyadh")).getValue();
+        int year = Year.now(BUSINESS_ZONE).getValue();
         return getAnnualAllowance(employeeId, year);
     }
 
