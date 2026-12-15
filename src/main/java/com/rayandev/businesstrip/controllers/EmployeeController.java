@@ -30,8 +30,8 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<EmployeeResponseDto>> getEmployees(Pageable pageable) {
-        return ResponseEntity.ok(employeeService.getEmployees(pageable));
+    public ResponseEntity<Page<EmployeeResponseDto>> getEmployees(Pageable pageable, @RequestParam(required = false) String search) {
+        return ResponseEntity.ok(employeeService.getEmployees(search, pageable));
     }
 
     @GetMapping("/{empId}")

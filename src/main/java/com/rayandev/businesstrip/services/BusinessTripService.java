@@ -10,7 +10,7 @@ public interface BusinessTripService {
 
     BusinessTripResponseDto createBusinessTrip(CreateBusinessTripRequestDto createBusinessTripRequestDto);
 
-    Page<BusinessTripResponseDto> getBusinessTrips(Pageable pageable);
+    Page<BusinessTripResponseDto> getBusinessTrips(String search, Pageable pageable);
 
     BusinessTripResponseDto getBusinessTripById(UUID id);
 

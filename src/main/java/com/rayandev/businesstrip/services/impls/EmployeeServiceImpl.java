@@ -37,10 +37,16 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Page<EmployeeResponseDto> getEmployees(Pageable pageable) {
-        return employeeRepository.findAll(pageable).map(employeeMapper::toDto);
-    }
+    public Page<EmployeeResponseDto> getEmployees(String search, Pageable pageable) {
+        if (search != null && !search.isBlank()) {
+            return employeeRepository.searchEmployees(search.strip(), pageable)
+                    .map(employeeMapper::toDto);
+        }
 
+        return employeeRepository.findAll(pageable)
+                .map(employeeMapper::toDto);
+    }
+    
     @Override
     public EmployeeResponseDto getEmployee(UUID id) {
         Employee employee = findEmployeeById(id);

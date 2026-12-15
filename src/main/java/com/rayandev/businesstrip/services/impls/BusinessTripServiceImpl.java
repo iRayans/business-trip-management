@@ -36,7 +36,11 @@ public class BusinessTripServiceImpl implements BusinessTripService {
     }
 
     @Override
-    public Page<BusinessTripResponseDto> getBusinessTrips(Pageable pageable) {
+    public Page<BusinessTripResponseDto> getBusinessTrips(String search, Pageable pageable) {
+        if (search != null && !search.isBlank()) {
+            return businessTripRepository.searchBusinessTrips(search.strip(), pageable)
+                    .map(businessTripMapper::toDto);
+        }
         return businessTripRepository.findAll(pageable).map(businessTripMapper::toDto);
     }
 

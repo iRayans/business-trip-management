@@ -27,9 +27,9 @@ public class BusinessTripController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<BusinessTripResponseDto>> getBusinessTrips(Pageable pageable) {
+    public ResponseEntity<Page<BusinessTripResponseDto>> getBusinessTrips(Pageable pageable, @RequestParam(required = false) String search) {
 
-        return ResponseEntity.ok(businessTripService.getBusinessTrips(pageable));
+        return ResponseEntity.ok(businessTripService.getBusinessTrips(search, pageable));
     }
 
     @GetMapping("/{id}")

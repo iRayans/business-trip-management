@@ -12,7 +12,7 @@ public interface EmployeeService {
 
     EmployeeResponseDto createEmployee(CreateEmployeeRequestDto employeeDto);
 
-    Page<EmployeeResponseDto> getEmployees(Pageable pageable);
+    Page<EmployeeResponseDto> getEmployees(String search, Pageable pageable);
 
     EmployeeResponseDto getEmployee(UUID id);
 

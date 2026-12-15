@@ -61,4 +61,15 @@ public interface EmployeeRepository extends JpaRepository<Employee, UUID> {
             @Param("yearEnd") LocalDate yearEnd,
             Pageable pageable
     );
+
+    @Query("""
+            SELECT e
+            FROM Employee e
+            WHERE LOWER(e.firstName)
+                LIKE LOWER(CONCAT('%', :search, '%'))
+            """)
+    Page<Employee> searchEmployees(
+            @Param("search") String search,
+            Pageable pageable
+    );
 }

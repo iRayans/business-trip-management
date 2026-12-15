@@ -2,6 +2,8 @@ package com.rayandev.businesstrip.repositories;
 
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.repositories.projections.TripStatisticsProjection;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -24,6 +26,19 @@ public interface BusinessTripRepository extends JpaRepository<BusinessTrip, UUID
     TripStatisticsProjection getTripStatistics(
             @Param("yearStart") Instant yearStart,
             @Param("nextYearStart") Instant nextYearStart
+    );
+
+    @Query("""
+            SELECT b
+            FROM BusinessTrip b 
+            WHERE LOWER(b.name)
+                LIKE LOWER(CONCAT('%', :search, '%'))
+                OR LOWER(b.destination)
+                 LIKE LOWER(CONCAT('%', :search, '%'))
+            """)
+    Page<BusinessTrip> searchBusinessTrips(
+            @Param("search") String search,
+            Pageable pageable
     );
 
 }
