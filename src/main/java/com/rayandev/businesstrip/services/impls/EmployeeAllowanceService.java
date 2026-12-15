@@ -1,5 +1,6 @@
 package com.rayandev.businesstrip.services.impls;
 
+import com.rayandev.businesstrip.dtos.dashboardDto.EmployeeAllowanceOverviewResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.EmployeeAllowanceResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.EmployeeTripHistoryResponseDto;
 import com.rayandev.businesstrip.entites.BusinessTrip;
@@ -11,7 +12,10 @@ import com.rayandev.businesstrip.repositories.TripAssignmentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.Year;
@@ -66,6 +70,42 @@ public class EmployeeAllowanceService {
                 employee.getId(),
                 businessTrips.map(businessTripMapper::toDto)
         );
+    }
+
+    @Transactional(readOnly = true)
+    public Page<EmployeeAllowanceOverviewResponseDto> getEmployeesAllowanceOverview(
+            Integer year,
+            Pageable pageable
+    ) {
+        int selectedYear = year != null
+                ? year
+                : Year.now(BUSINESS_ZONE).getValue();
+
+        if (selectedYear < 1 || selectedYear > 9999) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Year must be between 1 and 9999"
+            );
+        }
+
+        LocalDate yearStart = LocalDate.of(selectedYear, 1, 1);
+        LocalDate yearEnd = LocalDate.of(selectedYear, 12, 31);
+
+        return employeeRepository
+                .getEmployeesAllowanceOverview(
+                        yearStart, yearEnd, pageable
+                )
+                .map(projection -> new EmployeeAllowanceOverviewResponseDto(
+                        projection.getEmployeeId(),
+                        projection.getEmployeeNumber(),
+                        projection.getFirstName(),
+                        projection.getLastName(),
+                        projection.getIsActive(),
+                        selectedYear,
+                        ANNUAL_ALLOWANCE,
+                        projection.getConsumedDays(),
+                        ANNUAL_ALLOWANCE - projection.getConsumedDays()
+                ));
     }
 
     private Employee findEmployeeById(UUID id) {

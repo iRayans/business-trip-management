@@ -1,5 +1,6 @@
 package com.rayandev.businesstrip.controllers;
 
+import com.rayandev.businesstrip.dtos.dashboardDto.EmployeeAllowanceOverviewResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.*;
 import com.rayandev.businesstrip.services.EmployeeService;
 import com.rayandev.businesstrip.services.impls.EmployeeAllowanceService;
@@ -65,6 +66,18 @@ public class EmployeeController {
         return ResponseEntity.ok(
                 employeeAllowanceService.getEmployeeAllowanceHistory(
                         employeeId, pageable)
+        );
+    }
+
+    @GetMapping("/allowances")
+    public ResponseEntity<Page<EmployeeAllowanceOverviewResponseDto>> getEmployeesAllowanceOverview(
+            @RequestParam(required = false) Integer year,
+            Pageable pageable
+    ) {
+        return ResponseEntity.ok(
+                employeeAllowanceService.getEmployeesAllowanceOverview(
+                        year, pageable
+                )
         );
     }
 }
