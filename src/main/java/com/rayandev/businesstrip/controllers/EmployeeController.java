@@ -3,16 +3,22 @@ package com.rayandev.businesstrip.controllers;
 import com.rayandev.businesstrip.dtos.dashboardDto.EmployeeAllowanceOverviewResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.*;
 import com.rayandev.businesstrip.services.EmployeeService;
+import com.rayandev.businesstrip.services.impls.EmployeeAllowanceExportService;
 import com.rayandev.businesstrip.services.impls.EmployeeAllowanceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Year;
 import java.util.UUID;
+
+import static com.rayandev.businesstrip.constants.BusinessConstants.BUSINESS_ZONE;
 
 @RestController
 @RequestMapping("/api/v1/employees")
@@ -21,6 +27,7 @@ public class EmployeeController {
 
     private final EmployeeService employeeService;
     private final EmployeeAllowanceService employeeAllowanceService;
+    private final EmployeeAllowanceExportService employeeAllowanceExportService;
 
     @PostMapping
     public ResponseEntity<EmployeeResponseDto> createEmployee(@Valid @RequestBody CreateEmployeeRequestDto createEmployeeRequestDto) {
@@ -79,5 +86,26 @@ public class EmployeeController {
                         year, pageable
                 )
         );
+    }
+
+    @GetMapping("/allowances/export")
+    public ResponseEntity<byte[]> exportAnnualAllowance(
+            @RequestParam(required = false) Integer year) {
+
+        int selectedYear = year != null
+                ? year
+                : Year.now(BUSINESS_ZONE).getValue();
+
+        byte[] file = employeeAllowanceExportService
+                .exportAnnualAllowance(selectedYear);
+
+        String filename = "annual-allowance-" + selectedYear + ".xlsx";
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"" + filename + "\"")
+                .body(file);
     }
 }
