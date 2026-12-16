@@ -68,6 +68,16 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(EmployeePartOfOngoingTripException.class)
+    public ResponseEntity<ProblemDetail> handleEmployeePartOfOngoingTripException(
+            EmployeePartOfOngoingTripException ex) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, ex.getMessage());
+
+        return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
+    }
+
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ProblemDetail> handleHttpMessageNotReadableException(

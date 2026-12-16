@@ -1,9 +1,8 @@
 spring:
-  # Database Configuration
   datasource:
     url: jdbc:postgresql://localhost:5432/business_trip
     username: postgres
-    password: password
+    password: ${DB_PASSWORD}
 
   jpa:
     show-sql: true

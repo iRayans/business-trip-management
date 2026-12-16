@@ -4,6 +4,7 @@ import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
 import com.rayandev.businesstrip.excpetions.BusinessTripNotFoundException;
+import com.rayandev.businesstrip.excpetions.EmployeePartOfOngoingTripException;
 import com.rayandev.businesstrip.excpetions.InvalidTripDateException;
 import com.rayandev.businesstrip.excpetions.InvalidTripStatusException;
 import com.rayandev.businesstrip.mappers.BusinessTripMapper;
@@ -80,6 +81,13 @@ public class BusinessTripServiceImpl implements BusinessTripService {
         if (businessTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
             throw new InvalidTripStatusException(
                     "Only scheduled trips can be started"
+            );
+        }
+
+        if (businessTripRepository.existsConflictingOngoingTrip(id)) {
+            throw new EmployeePartOfOngoingTripException(
+                    "Cannot start this trip because one or more assigned employees "
+                            + "are currently participating in another ongoing trip"
             );
         }
 

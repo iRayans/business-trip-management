@@ -41,4 +41,21 @@ public interface BusinessTripRepository extends JpaRepository<BusinessTrip, UUID
             Pageable pageable
     );
 
+    @Query(value = """
+            SELECT EXISTS (
+                SELECT 1
+                FROM trip_assignments t
+                JOIN business_trips b ON b.id = t.business_trip_id
+                WHERE b.status = 'IN_PROGRESS'
+                AND t.employee_id IN (
+                    SELECT employee_id
+                    FROM trip_assignments
+                    WHERE business_trip_id = :businessTripId
+                )
+                AND t.business_trip_id <> :businessTripId
+            )
+            """, nativeQuery = true)
+    boolean existsConflictingOngoingTrip(
+            @Param("businessTripId") UUID businessTripId
+    );
 }

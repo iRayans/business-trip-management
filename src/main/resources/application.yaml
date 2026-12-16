@@ -1,21 +1,27 @@
 spring:
   profiles:
     default: local
+
   application:
     name: business-trip-management
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
 app:
   admin:
     bootstrap-enabled: ${ADMIN_BOOTSTRAP_ENABLED:false}
     username: ${ADMIN_USERNAME:}
     password: ${ADMIN_PASSWORD:}
+
   jwt:
     private-key: ${JWT_PRIVATE_KEY_PATH:file:./keys/private.pem}
     public-key: ${JWT_PUBLIC_KEY_PATH:file:./keys/public.pem}
+
   cors:
-    allowed-origin: http://localhost:5173
-  jpa:
-    hibernate:
-      ddl-auto: validate
-  flyway:
-    enabled: true
-    locations: classpath:db/migration
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}

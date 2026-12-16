@@ -35,7 +35,7 @@ public class EmployeeAllowanceService {
 
     public EmployeeAllowanceResponseDto getAnnualAllowance(UUID employeeId, int year) {
         Employee employee = findEmployeeById(employeeId);
-
+        
 
         LocalDate startDate = LocalDate.of(year, 1, 1);
         LocalDate endDate = LocalDate.of(year, 12, 31);

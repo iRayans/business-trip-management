@@ -27,8 +27,7 @@ public class AuthController {
                 request.getPassword()
         );
 
-        LoginResponseDto response =
-                new LoginResponseDto(token, "Bearer");
+        LoginResponseDto response = new LoginResponseDto(token, "Bearer");
 
         return ResponseEntity.ok()
                 .header("Cache-Control", "no-store")

@@ -30,6 +30,7 @@ public class DashboardServiceImpl implements DashboardService {
     private final TripAssignmentRepository tripAssignmentRepository;
 
     @Override
+    // Optimize read operations by avoiding unnecessary dirty checking and automatic flushing.
     @Transactional(readOnly = true)
     public DashboardSummaryResponseDto getDashboardSummary(Integer year) {
 

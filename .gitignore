@@ -33,3 +33,12 @@ build/
 .vscode/
 
 /keys/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# JWT keys
+/keys/
+*.pem
