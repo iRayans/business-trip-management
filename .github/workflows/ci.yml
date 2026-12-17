@@ -8,19 +8,27 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Set up JDK 21
+        if: github.event_name == 'pull_request'
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
+
       - name: Compile with Maven
+        if: github.event_name == 'pull_request'
         run: ./mvnw clean compile
 
+      - name: Build Docker image
+        if: github.event_name == 'push'
+        run: docker build -t business-trip:${{ github.sha }} .
