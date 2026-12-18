@@ -68,6 +68,12 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(DecisionNumberAlreadyExistsException.class)
+    public ResponseEntity<ProblemDetail> handleDecisionNumberAlreadyExistsException(DecisionNumberAlreadyExistsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
+    }
+
     @ExceptionHandler(EmployeePartOfOngoingTripException.class)
     public ResponseEntity<ProblemDetail> handleEmployeePartOfOngoingTripException(
             EmployeePartOfOngoingTripException ex) {

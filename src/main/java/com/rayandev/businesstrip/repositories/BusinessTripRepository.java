@@ -28,6 +28,8 @@ public interface BusinessTripRepository extends JpaRepository<BusinessTrip, UUID
             @Param("nextYearStart") Instant nextYearStart
     );
 
+    boolean existsByDecisionNumber(String decisionNumber);
+
     @Query("""
             SELECT b
             FROM BusinessTrip b 

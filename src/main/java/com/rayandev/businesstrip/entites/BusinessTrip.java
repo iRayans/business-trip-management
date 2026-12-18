@@ -30,6 +30,9 @@ public class BusinessTrip {
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
+    @Column(name = "decision_number", nullable = false, unique = true, length = 50)
+    private String decisionNumber;
+
     @Column(name = "destination", nullable = false, length = 255)
     private String destination;
 
