@@ -20,6 +20,7 @@ public class BusinessTripResponseDto {
     private BusinessTripTypeEnum type;
     private BusinessTripStatusEnum status;
     private String purpose;
+    private String decisionNumber;
     private LocalDate startDate;
     private LocalDate endDate;
     private LocalDate actualStartDate;

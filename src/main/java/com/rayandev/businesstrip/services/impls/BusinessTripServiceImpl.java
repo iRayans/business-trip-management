@@ -3,10 +3,7 @@ package com.rayandev.businesstrip.services.impls;
 import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
-import com.rayandev.businesstrip.excpetions.BusinessTripNotFoundException;
-import com.rayandev.businesstrip.excpetions.EmployeePartOfOngoingTripException;
-import com.rayandev.businesstrip.excpetions.InvalidTripDateException;
-import com.rayandev.businesstrip.excpetions.InvalidTripStatusException;
+import com.rayandev.businesstrip.excpetions.*;
 import com.rayandev.businesstrip.mappers.BusinessTripMapper;
 import com.rayandev.businesstrip.repositories.BusinessTripRepository;
 import com.rayandev.businesstrip.services.BusinessTripService;
@@ -27,6 +24,9 @@ public class BusinessTripServiceImpl implements BusinessTripService {
 
     @Override
     public BusinessTripResponseDto createBusinessTrip(CreateBusinessTripRequestDto createBusinessTripRequestDto) {
+        if (businessTripRepository.existsByDecisionNumber(createBusinessTripRequestDto.getDecisionNumber())) {
+            throw new DecisionNumberAlreadyExistsException("Decision Number already exists");
+        }
         BusinessTrip businessTrip = businessTripMapper.toEntity(createBusinessTripRequestDto);
         businessTrip.setStatus(BusinessTripStatusEnum.SCHEDULED);
         validateTripDates(createBusinessTripRequestDto.getStartDate(), createBusinessTripRequestDto.getEndDate());
@@ -53,8 +53,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
 
     @Override
     @Transactional
-    public BusinessTripResponseDto updateBusinessTrip(
-            UUID id, UpdateBusinessTripRequestDto dto) {
+    public BusinessTripResponseDto updateBusinessTrip(UUID id, UpdateBusinessTripRequestDto dto) {
 
         BusinessTrip existingTrip = getBusinessTrip(id);
 
@@ -63,6 +62,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
                     "Only scheduled business trips can be updated"
             );
         }
+
 
         validateTripDates(dto.getStartDate(), dto.getEndDate());
 
