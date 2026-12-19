@@ -154,4 +154,22 @@ public class GlobalExceptionHandler {
                 "Invalid username or password"
         );
     }
+
+    @ExceptionHandler(OvertimeNotFoundException.class)
+    public ProblemDetail overtimeNotFound(OvertimeNotFoundException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler(OvertimeEligibilityException.class)
+    public ProblemDetail overtimeIneligible(OvertimeEligibilityException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(OvertimeConflictException.class)
+    public ProblemDetail duplicateOvertime(OvertimeConflictException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problem.setProperty("code", "OVERTIME_DUPLICATE");
+        problem.setProperty("months", ex.getMonths());
+        return problem;
+    }
 }

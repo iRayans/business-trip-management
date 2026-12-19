@@ -1,5 +1,9 @@
 package com.rayandev.businesstrip.repositories;
 
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
+import java.util.Optional;
+import com.rayandev.businesstrip.entites.enums.EmployeeTypeEnum;
 import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.repositories.projections.EmployeeAllowanceOverviewProjection;
 import com.rayandev.businesstrip.repositories.projections.EmployeeStatisticsProjection;
@@ -100,4 +104,18 @@ public interface EmployeeRepository extends JpaRepository<Employee, UUID> {
             @Param("ids") List<UUID> ids,
             @Param("periodStart") LocalDate periodStart,
             @Param("periodEnd") LocalDate periodEnd);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select e from Employee e where e.id = :id")
+    Optional<Employee> findForOvertime(@Param("id") UUID id);
+
+    @Query("""
+            select e from Employee e
+            where e.employeeType = :type
+              and (lower(concat(e.firstName, ' ', e.lastName)) like lower(concat('%', :term, '%'))
+                   or lower(e.employeeNumber) like lower(concat('%', :term, '%')))
+            order by e.firstName, e.lastName, e.employeeNumber
+            """)
+    Page<Employee> findOvertimeCandidates(@Param("type") EmployeeTypeEnum type,
+                                          @Param("term") String term, Pageable pageable);
 }
