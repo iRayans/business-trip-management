@@ -68,6 +68,18 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(BusinessTripNotCompletedException.class)
+    public ResponseEntity<ProblemDetail> handleBusinessTripNotCompletedException(BusinessTripNotCompletedException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(PdfGenerationException.class)
+    public ResponseEntity<ProblemDetail> handlePdfGenerationException(PdfGenerationException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
     @ExceptionHandler(DecisionNumberAlreadyExistsException.class)
     public ResponseEntity<ProblemDetail> handleDecisionNumberAlreadyExistsException(DecisionNumberAlreadyExistsException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
