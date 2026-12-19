@@ -1,5 +1,6 @@
 package com.rayandev.businesstrip.entites;
 
+import com.rayandev.businesstrip.entites.enums.EmployeeTypeEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -39,6 +40,10 @@ public class Employee {
 
     @Column(name = "is_active", nullable = false)
     private boolean isActive = true;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "employee_type", nullable = false, length = 20)
+    private EmployeeTypeEnum employeeType;
 
     @CreatedDate
     @Column(name = "created_at", updatable = false, nullable = false)
