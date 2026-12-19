@@ -1,6 +1,7 @@
 package com.rayandev.businesstrip.controllers;
 
 import com.rayandev.businesstrip.dtos.businessTripDto.*;
+import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
 import com.rayandev.businesstrip.services.BusinessTripService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,9 +28,9 @@ public class BusinessTripController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<BusinessTripResponseDto>> getBusinessTrips(Pageable pageable, @RequestParam(required = false) String search) {
+    public ResponseEntity<Page<BusinessTripResponseDto>> getBusinessTrips(Pageable pageable, @RequestParam(required = false) BusinessTripTypeEnum type, @RequestParam(required = false) String search) {
 
-        return ResponseEntity.ok(businessTripService.getBusinessTrips(search, pageable));
+        return ResponseEntity.ok(businessTripService.getBusinessTrips(search, type, pageable));
     }
 
     @GetMapping("/{id}")
