@@ -1,6 +1,7 @@
 package com.rayandev.businesstrip.repositories;
 
 import com.rayandev.businesstrip.entites.BusinessTrip;
+import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
 import com.rayandev.businesstrip.repositories.projections.TripStatisticsProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,14 +33,16 @@ public interface BusinessTripRepository extends JpaRepository<BusinessTrip, UUID
 
     @Query("""
             SELECT b
-            FROM BusinessTrip b 
-            WHERE LOWER(b.name)
-                LIKE LOWER(CONCAT('%', :search, '%'))
-                OR LOWER(b.destination)
-                 LIKE LOWER(CONCAT('%', :search, '%'))
+            FROM BusinessTrip b
+            WHERE (
+                LOWER(b.name) LIKE LOWER(CONCAT('%', :search, '%'))
+                OR LOWER(b.destination) LIKE LOWER(CONCAT('%', :search, '%'))
+            )
+            AND (:type IS NULL OR b.type = :type)
             """)
     Page<BusinessTrip> searchBusinessTrips(
             @Param("search") String search,
+            @Param("type") BusinessTripTypeEnum type,
             Pageable pageable
     );
 
