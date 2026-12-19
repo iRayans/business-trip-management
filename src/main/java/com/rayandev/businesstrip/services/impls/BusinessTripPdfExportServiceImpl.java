@@ -7,7 +7,6 @@ import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
 import com.rayandev.businesstrip.excpetions.BusinessTripNotCompletedException;
 import com.rayandev.businesstrip.excpetions.PdfGenerationException;
 import com.rayandev.businesstrip.services.BusinessTripPdfExportService;
-import com.rayandev.businesstrip.services.PdfGenerator;
 import com.rayandev.businesstrip.services.TripAssignmentService;
 import lombok.RequiredArgsConstructor;
 import org.openpdf.text.Document;
@@ -155,7 +154,7 @@ public class BusinessTripPdfExportServiceImpl implements BusinessTripPdfExportSe
         table.setWidthPercentage(100);
         table.setRunDirection(PdfWriter.RUN_DIRECTION_RTL);
         table.setWidths(new float[]{6, 3, 1});
-        
+
         table.addCell(pdfGenerator.createCell("م", boldFont));
         table.addCell(pdfGenerator.createCell("الرقم الوظيفي", boldFont));
         table.addCell(pdfGenerator.createCell("اسم الموظف", boldFont));

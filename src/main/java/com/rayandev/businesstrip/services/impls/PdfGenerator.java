@@ -1,4 +1,4 @@
-package com.rayandev.businesstrip.services;
+package com.rayandev.businesstrip.services.impls;
 
 import org.openpdf.text.*;
 import org.openpdf.text.pdf.BaseFont;
@@ -34,8 +34,7 @@ public class PdfGenerator {
     }
 
     public BaseFont loadFont(String fontName) throws IOException {
-        ClassPathResource resource =
-                new ClassPathResource("fonts/" + fontName);
+        ClassPathResource resource = new ClassPathResource("fonts/" + fontName);
 
         return BaseFont.createFont(
                 fontName,
