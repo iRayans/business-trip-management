@@ -1,6 +1,8 @@
 package com.rayandev.businesstrip.dtos.employeeDto;
 
+import com.rayandev.businesstrip.entites.enums.EmployeeTypeEnum;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -17,7 +19,8 @@ public class CreateEmployeeRequestDto {
     @NotBlank(message = "First name is required")
     @Size(max = 100)
     private String firstName;
-
+    @NotNull(message = "Employee Type is required")
+    private EmployeeTypeEnum employeeType;
     @NotBlank(message = "Last name is required")
     @Size(max = 100)
     private String lastName;

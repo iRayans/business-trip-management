@@ -1,5 +1,6 @@
 package com.rayandev.businesstrip.dtos.employeeDto;
 
+import com.rayandev.businesstrip.entites.enums.EmployeeTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,6 +18,7 @@ public class EmployeeResponseDto {
     private String lastName;
     private String phoneNumber;
     private boolean isActive;
+    private EmployeeTypeEnum employeeType;
     private Instant createdAt;
     private Instant updatedAt;
 }
