@@ -2,13 +2,13 @@ package com.rayandev.businesstrip.controllers;
 
 import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.services.BusinessTripPdfExportService;
 import com.rayandev.businesstrip.services.BusinessTripService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -19,6 +19,7 @@ import java.util.UUID;
 public class BusinessTripController {
 
     private final BusinessTripService businessTripService;
+    private final BusinessTripPdfExportService businessTripPdfExportService;
 
     @PostMapping
     public ResponseEntity<BusinessTripResponseDto> createBusinessTrip(@Valid @RequestBody CreateBusinessTripRequestDto createBusinessTripRequestDto) {
@@ -60,5 +61,23 @@ public class BusinessTripController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/{tripId}/export/pdf")
+    public ResponseEntity<byte[]> exportBusinessTripPdf(@PathVariable UUID tripId) {
+        byte[] pdf = businessTripPdfExportService.exportBusinessTrip(tripId);
+
+        String filename = "business-trip-" + tripId + ".pdf";
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .contentLength(pdf.length)
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment()
+                                .filename(filename)
+                                .build()
+                                .toString()
+                )
+                .body(pdf);
+    }
 
 }
