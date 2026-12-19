@@ -8,7 +8,6 @@ import com.rayandev.businesstrip.excpetions.PdfGenerationException;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.projections.EmployeeTripReportProjection;
 import com.rayandev.businesstrip.services.EmployeeTripPdfExportService;
-import com.rayandev.businesstrip.services.PdfGenerator;
 import lombok.RequiredArgsConstructor;
 import org.openpdf.text.Document;
 import org.openpdf.text.DocumentException;
@@ -22,6 +21,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,9 +33,11 @@ public class EmployeeTripPdfExportServiceImpl implements EmployeeTripPdfExportSe
     @Override
     public byte[] export(EmployeeTripReportRequestDto request) {
         Integer year = request.year();
-        var ids = request.employeeIds().stream().distinct().toList();
-        var start = LocalDate.of(year == null ? 1 : year, 1, 1);
-        var end = LocalDate.of(year == null ? 9999 : year, 12, 31);
+        List<UUID> ids = request.employeeIds().stream().distinct().toList();
+
+        LocalDate start = LocalDate.of(year == null ? 1 : year, 1, 1);
+        LocalDate end = LocalDate.of(year == null ? 9999 : year, 12, 31);
+
         var grouped = employeeRepository.findEmployeeTripReport(ids, start, end)
                 .stream().collect(Collectors.groupingBy(EmployeeTripReportProjection::getEmployeeId));
 

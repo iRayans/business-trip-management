@@ -10,8 +10,11 @@ import java.util.List;
 import java.util.UUID;
 
 public record EmployeeTripReportRequestDto(
-        @NotEmpty List<@NotNull UUID> employeeIds,
-        @Min(1) @Max(9999) Integer year,
+        @NotEmpty List<@NotNull UUID>
+        employeeIds,
+        @Min(1)
+        @Max(9999)
+        Integer year,
         BusinessTripTypeEnum type
 ) {
 }

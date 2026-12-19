@@ -14,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.time.Year;
 import java.util.UUID;
 
@@ -110,14 +111,14 @@ public class EmployeeController {
     }
 
     @PostMapping("/trips/export/pdf")
-    public ResponseEntity<byte[]> exportEmployeeTrips(
-            @Valid @RequestBody EmployeeTripReportRequestDto request) {
+    public ResponseEntity<byte[]> exportEmployeeTrips(@Valid @RequestBody EmployeeTripReportRequestDto request) {
         byte[] pdf = employeeTripPdfExportService.export(request);
+        LocalDate todayDate = LocalDate.now();
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore())
                 .contentType(MediaType.APPLICATION_PDF)
                 .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
-                        .filename("employee-trips.pdf").build().toString())
+                        .filename("employee-trips-" + todayDate + ".pdf").build().toString())
                 .body(pdf);
     }
 }
