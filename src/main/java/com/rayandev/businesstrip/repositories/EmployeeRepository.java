@@ -3,6 +3,7 @@ package com.rayandev.businesstrip.repositories;
 import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.repositories.projections.EmployeeAllowanceOverviewProjection;
 import com.rayandev.businesstrip.repositories.projections.EmployeeStatisticsProjection;
+import com.rayandev.businesstrip.repositories.projections.EmployeeTripReportProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,6 +12,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @Repository
@@ -72,4 +74,30 @@ public interface EmployeeRepository extends JpaRepository<Employee, UUID> {
             @Param("search") String search,
             Pageable pageable
     );
+
+
+    @Query(value = """
+            SELECT e.id AS "employeeId", e.employee_number AS "employeeNumber",
+                   e.first_name AS "firstName", e.last_name AS "lastName",
+                   t.decision_number AS "decisionNumber", t.name AS "tripName",
+                   t.destination AS "destination", t.type AS "tripType",
+                   t.actual_start_date AS "actualStartDate",
+                   t.actual_end_date AS "actualEndDate"
+            FROM employees e
+            LEFT JOIN (
+                SELECT a.employee_id, b.decision_number, b.name, b.destination,
+                       b.type, b.actual_start_date, b.actual_end_date
+                FROM trip_assignments a
+                JOIN business_trips b ON b.id = a.business_trip_id
+                WHERE b.status = 'COMPLETED'
+                  AND b.actual_start_date <= :periodEnd
+                  AND b.actual_end_date >= :periodStart
+            ) t ON t.employee_id = e.id
+            WHERE e.id IN (:ids)
+            ORDER BY e.id, t.actual_start_date, t.decision_number
+            """, nativeQuery = true)
+    List<EmployeeTripReportProjection> findEmployeeTripReport(
+            @Param("ids") List<UUID> ids,
+            @Param("periodStart") LocalDate periodStart,
+            @Param("periodEnd") LocalDate periodEnd);
 }

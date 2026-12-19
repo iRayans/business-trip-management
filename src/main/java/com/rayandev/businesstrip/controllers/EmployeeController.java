@@ -2,17 +2,16 @@ package com.rayandev.businesstrip.controllers;
 
 import com.rayandev.businesstrip.dtos.dashboardDto.EmployeeAllowanceOverviewResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.*;
+import com.rayandev.businesstrip.dtos.employeeDto.reports.EmployeeTripReportRequestDto;
 import com.rayandev.businesstrip.services.EmployeeService;
+import com.rayandev.businesstrip.services.EmployeeTripPdfExportService;
 import com.rayandev.businesstrip.services.impls.EmployeeAllowanceExportService;
 import com.rayandev.businesstrip.services.impls.EmployeeAllowanceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Year;
@@ -28,6 +27,7 @@ public class EmployeeController {
     private final EmployeeService employeeService;
     private final EmployeeAllowanceService employeeAllowanceService;
     private final EmployeeAllowanceExportService employeeAllowanceExportService;
+    private final EmployeeTripPdfExportService employeeTripPdfExportService;
 
     @PostMapping
     public ResponseEntity<EmployeeResponseDto> createEmployee(@Valid @RequestBody CreateEmployeeRequestDto createEmployeeRequestDto) {
@@ -107,5 +107,17 @@ public class EmployeeController {
                 .header(HttpHeaders.CONTENT_DISPOSITION,
                         "attachment; filename=\"" + filename + "\"")
                 .body(file);
+    }
+
+    @PostMapping("/trips/export/pdf")
+    public ResponseEntity<byte[]> exportEmployeeTrips(
+            @Valid @RequestBody EmployeeTripReportRequestDto request) {
+        byte[] pdf = employeeTripPdfExportService.export(request);
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename("employee-trips.pdf").build().toString())
+                .body(pdf);
     }
 }
