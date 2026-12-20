@@ -46,5 +46,4 @@ migrations at startup. The API generates reports in memory and returns the resul
 [GitHub Actions](.github/workflows/ci.yml) compiles pull requests targeting `dev`. Each push to `dev` builds
 a [multi-stage Docker image](Dockerfile) tagged with the commit SHA.
 
-**Cloud deployment planning is in progress.** AWS is under evaluation for a demo using synthetic data. The workflow does
-not yet publish images or deploy the application.
+**Cloud deployment planning is in progress.**
