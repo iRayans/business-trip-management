@@ -5,6 +5,10 @@
 A Java 21 and Spring Boot REST API that helps administrators track who is away, how many travel days each employee has
 left, and which months have overtime records. A separate React frontend provides an Arabic right-to-left interface.
 
+Live application · https://intidabat.rayandev.com (sign-in required)
+username: admin
+password: admin
+
 ## Features
 
 - **Employee records** — Search employees, review trip history, and deactivate employees while preserving past
@@ -46,4 +50,17 @@ migrations at startup. The API generates reports in memory and returns the resul
 [GitHub Actions](.github/workflows/ci.yml) compiles pull requests targeting `dev`. Each push to `dev` builds
 a [multi-stage Docker image](Dockerfile) tagged with the commit SHA.
 
-**Cloud deployment planning is in progress.**
+### AWS architecture
+
+![AWS_Architecture](aws_arch.png)
+
+### Design decisions
+
+- Amplify hosts the React frontend separately so UI changes can ship independently of the Spring Boot API.
+- ECS Fargate runs the API without requiring server management. Route 53 and an Application Load Balancer
+  provide a stable HTTPS endpoint as tasks change.
+- The task uses a public IP for outbound access to avoid NAT gateway costs. Its security group accepts traffic
+  on port 8080 only from the load balancer.
+- Amazon RDS manages PostgreSQL. ECS injects database credentials and JWT keys from Secrets Manager at startup
+  to keep them out of the Docker image.
+
