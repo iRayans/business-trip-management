@@ -6,8 +6,15 @@ A Java 21 and Spring Boot REST API that helps administrators track who is away, 
 left, and which months have overtime records. A separate React frontend provides an Arabic right-to-left interface.
 
 Live application · https://intidabat.rayandev.com (sign-in required)
+
 username: admin
+
 password: admin
+
+### Motivation
+A friend of mine needed a better way to manage business trips, track employees’ annual travel allowances, and monitor monthly overtime availability.
+
+I built Intidabat to centralize these operations, reduce manual work, and accommodate evolving business requirements.
 
 ## Features
 
