@@ -1,6 +1,7 @@
 package com.rayandev.businesstrip.repositories;
 
 import com.rayandev.businesstrip.entites.OvertimeEntry;
+import com.rayandev.businesstrip.repositories.projections.MonthlyOvertimeUsageProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -9,8 +10,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
-import java.util.UUID;
 import java.util.List;
+import java.util.UUID;
 
 public interface OvertimeRepository extends JpaRepository<OvertimeEntry, UUID> {
     @EntityGraph(attributePaths = "employee")
@@ -27,4 +28,14 @@ public interface OvertimeRepository extends JpaRepository<OvertimeEntry, UUID> {
                                Pageable pageable);
 
     List<OvertimeEntry> findByEmployee_IdAndOvertimeMonthIn(UUID employeeId, List<LocalDate> months);
+
+    @Query("""
+            select o.overtimeMonth as overtimeMonth, count(o) as usedSeats
+            from OvertimeEntry o
+            where o.overtimeMonth between :startDate and :endDate
+            group by o.overtimeMonth
+            order by o.overtimeMonth
+            """)
+    List<MonthlyOvertimeUsageProjection> countUsageByMonth(
+            @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
 }

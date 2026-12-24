@@ -85,7 +85,7 @@ public class GlobalExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
     }
-
+    
     @ExceptionHandler(EmployeePartOfOngoingTripException.class)
     public ResponseEntity<ProblemDetail> handleEmployeePartOfOngoingTripException(
             EmployeePartOfOngoingTripException ex) {
@@ -172,4 +172,12 @@ public class GlobalExceptionHandler {
         problem.setProperty("months", ex.getMonths());
         return problem;
     }
+
+
+    @ExceptionHandler(QuotaException.class)
+    public ProblemDetail quotaError(QuotaException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+
 }
