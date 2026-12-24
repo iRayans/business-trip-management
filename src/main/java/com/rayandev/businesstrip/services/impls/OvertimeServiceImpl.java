@@ -11,6 +11,7 @@ import com.rayandev.businesstrip.mappers.OvertimeMapper;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.OvertimeRepository;
 import com.rayandev.businesstrip.services.OvertimeService;
+import com.rayandev.businesstrip.services.OvertimeQuotaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -30,6 +31,7 @@ public class OvertimeServiceImpl implements OvertimeService {
     private final OvertimeRepository overtimeRepository;
     private final EmployeeRepository employeeRepository;
     private final OvertimeMapper mapper;
+    private final OvertimeQuotaService overtimeQuotaService;
 
     @Override
     public Page<OvertimeEmployeeDto> candidates(String search, Pageable pageable) {
@@ -82,6 +84,7 @@ public class OvertimeServiceImpl implements OvertimeService {
         List<LocalDate> dates = request.getMonths().stream()
                 .map(month -> LocalDate.of(request.getYear(), month, 1)).sorted().toList();
         checkAvailable(employee.getId(), dates, null);
+        overtimeQuotaService.validateSeatAvailability(dates, null);
         List<OvertimeEntry> entries = dates.stream().map(date -> {
             OvertimeEntry entry = new OvertimeEntry();
             entry.setEmployee(employee);
@@ -95,6 +98,7 @@ public class OvertimeServiceImpl implements OvertimeService {
         Employee employee = requireCivilian(request.getEmployeeId());
         LocalDate date = LocalDate.of(request.getYear(), request.getMonth(), 1);
         checkAvailable(employee.getId(), List.of(date), entry.getId());
+        overtimeQuotaService.validateSeatAvailability(List.of(date), entry.getOvertimeMonth());
         entry.setEmployee(employee);
         entry.setOvertimeMonth(date);
         return mapper.toDto(overtimeRepository.save(entry));
