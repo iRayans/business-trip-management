@@ -1,7 +1,7 @@
 package com.rayandev.businesstrip.entites;
 
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -38,7 +38,7 @@ public class BusinessTrip {
 
     @Column(name = "type", nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
-    private BusinessTripTypeEnum type;
+    private LocationTypeEnum type;
 
     @Column(name = "status", nullable = false, length = 20)
     @Enumerated(EnumType.STRING)

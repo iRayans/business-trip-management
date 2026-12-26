@@ -1,7 +1,7 @@
 package com.rayandev.businesstrip.dtos.businessTripDto;
 
 
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -19,7 +19,7 @@ public class CreateBusinessTripRequestDto {
     @NotBlank(message = "name is required")
     @Size(max = 50)
     private String name;
-    
+
     @NotBlank(message = "Decision number is required")
     @Size(max = 50, message = "Decision number must not exceed 50 characters")
     @Pattern(regexp = "^[0-9]+$", message = "Decision number must contain digits only")
@@ -29,7 +29,7 @@ public class CreateBusinessTripRequestDto {
     @Size(max = 255)
     private String destination;
     @NotNull(message = "Trip type is required")
-    private BusinessTripTypeEnum type;
+    private LocationTypeEnum type;
     private String purpose;
     private LocalDate startDate;
     private LocalDate endDate;

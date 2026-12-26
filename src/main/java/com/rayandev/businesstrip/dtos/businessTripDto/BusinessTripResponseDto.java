@@ -1,7 +1,7 @@
 package com.rayandev.businesstrip.dtos.businessTripDto;
 
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,7 +17,7 @@ public class BusinessTripResponseDto {
     private UUID id;
     private String name;
     private String destination;
-    private BusinessTripTypeEnum type;
+    private LocationTypeEnum type;
     private BusinessTripStatusEnum status;
     private String purpose;
     private String decisionNumber;

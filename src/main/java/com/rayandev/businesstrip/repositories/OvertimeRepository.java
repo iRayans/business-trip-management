@@ -36,6 +36,17 @@ public interface OvertimeRepository extends JpaRepository<OvertimeEntry, UUID> {
             group by o.overtimeMonth
             order by o.overtimeMonth
             """)
-    List<MonthlyOvertimeUsageProjection> countUsageByMonth(
-            @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+    List<MonthlyOvertimeUsageProjection> countUsageByMonth(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+
+    @Query("""
+            SELECT o
+            FROM OvertimeEntry o
+            WHERE o.employee.id = :employeeId
+            AND o.overtimeMonth BETWEEN :startMonth AND :endMonth
+            """)
+    List<OvertimeEntry> findConflictingOvertime(
+            @Param("employeeId") UUID employeeId,
+            @Param("startMonth") LocalDate startMonth,
+            @Param("endMonth") LocalDate endMonth
+    );
 }

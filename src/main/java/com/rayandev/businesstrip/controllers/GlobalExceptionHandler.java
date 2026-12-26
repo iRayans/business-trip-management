@@ -32,6 +32,12 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(problem, HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(EmployeeLeaveNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleEmployeeLeaveNotFoundException(EmployeeLeaveNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.NOT_FOUND);
+    }
+
     @ExceptionHandler(BusinessTripNotFoundException.class)
     public ResponseEntity<ProblemDetail> handleBusinessTripNotFoundException(BusinessTripNotFoundException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
@@ -46,6 +52,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvalidTripDateException.class)
     public ResponseEntity<ProblemDetail> handleInvalidTripDateException(InvalidTripDateException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        return new ResponseEntity<>(problem, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(InvalidLeaveDatesException.class)
+    public ResponseEntity<ProblemDetail> handleInvalidLeaveDatesException(InvalidLeaveDatesException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
         return new ResponseEntity<>(problem, HttpStatus.BAD_REQUEST);
     }
@@ -85,7 +97,7 @@ public class GlobalExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         return new ResponseEntity<>(problem, HttpStatus.CONFLICT);
     }
-    
+
     @ExceptionHandler(EmployeePartOfOngoingTripException.class)
     public ResponseEntity<ProblemDetail> handleEmployeePartOfOngoingTripException(
             EmployeePartOfOngoingTripException ex) {

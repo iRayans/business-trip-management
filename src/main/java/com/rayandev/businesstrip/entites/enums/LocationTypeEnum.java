@@ -1,5 +1,5 @@
 package com.rayandev.businesstrip.entites.enums;
 
-public enum BusinessTripTypeEnum {
+public enum LocationTypeEnum {
     DOMESTIC, INTERNATIONAL;
 }

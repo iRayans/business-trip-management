@@ -1,6 +1,6 @@
 package com.rayandev.businesstrip.dtos.employeeDto.reports;
 
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
@@ -15,6 +15,6 @@ public record EmployeeTripReportRequestDto(
         @Min(1)
         @Max(9999)
         Integer year,
-        BusinessTripTypeEnum type
+        LocationTypeEnum type
 ) {
 }

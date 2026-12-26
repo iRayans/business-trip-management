@@ -3,7 +3,7 @@ package com.rayandev.businesstrip.services.impls;
 import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import com.rayandev.businesstrip.excpetions.*;
 import com.rayandev.businesstrip.mappers.BusinessTripMapper;
 import com.rayandev.businesstrip.repositories.BusinessTripRepository;
@@ -38,7 +38,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
     }
 
     @Override
-    public Page<BusinessTripResponseDto> getBusinessTrips(String search, BusinessTripTypeEnum type, Pageable pageable) {
+    public Page<BusinessTripResponseDto> getBusinessTrips(String search, LocationTypeEnum type, Pageable pageable) {
         search = search == null ? "" : search.trim();
         return businessTripRepository
                 .searchBusinessTrips(search, type, pageable)
