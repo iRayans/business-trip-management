@@ -3,7 +3,7 @@ package com.rayandev.businesstrip.services.impls;
 
 import com.rayandev.businesstrip.dtos.employeeDto.reports.EmployeeTripReportDto;
 import com.rayandev.businesstrip.dtos.employeeDto.reports.TripReportDetailDto;
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import com.rayandev.businesstrip.repositories.projections.EmployeeTripReportProjection;
 
 import java.time.LocalDate;
@@ -19,7 +19,7 @@ final class EmployeeTripReportCalculator {
     }
 
     static EmployeeTripReportDto calculate(List<EmployeeTripReportProjection> rows,
-                                           Integer year, BusinessTripTypeEnum type) {
+                                           Integer year, LocationTypeEnum type) {
         var employee = rows.getFirst();
         var trips = new ArrayList<TripReportDetailDto>();
         var usage = new TreeMap<Integer, Long>(Comparator.reverseOrder());
@@ -43,7 +43,7 @@ final class EmployeeTripReportCalculator {
                 usage.merge(y, days(start, end), Long::sum);
             }
 
-            var actualType = BusinessTripTypeEnum.valueOf(row.getTripType());
+            var actualType = LocationTypeEnum.valueOf(row.getTripType());
             if (type != null && type != actualType) continue;
             long count = days(from, to);
             total += count;

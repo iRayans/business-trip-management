@@ -2,7 +2,7 @@ package com.rayandev.businesstrip.services.impls;
 
 import com.rayandev.businesstrip.dtos.employeeDto.reports.EmployeeTripReportDto;
 import com.rayandev.businesstrip.dtos.employeeDto.reports.EmployeeTripReportRequestDto;
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
 import com.rayandev.businesstrip.excpetions.PdfGenerationException;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
@@ -50,7 +50,7 @@ public class EmployeeTripPdfExportServiceImpl implements EmployeeTripPdfExportSe
         return render(reports, year, request.type());
     }
 
-    private byte[] render(List<EmployeeTripReportDto> reports, Integer year, BusinessTripTypeEnum type) {
+    private byte[] render(List<EmployeeTripReportDto> reports, Integer year, LocationTypeEnum type) {
         var output = new ByteArrayOutputStream();
         try (Document doc = new Document(PageSize.A4.rotate())) {
             var regular = new Font(pdf.loadFont("Amiri-Regular.ttf"), 13);
@@ -116,7 +116,7 @@ public class EmployeeTripPdfExportServiceImpl implements EmployeeTripPdfExportSe
         for (String value : values) table.addCell(pdf.createCell(value, font));
     }
 
-    private String label(BusinessTripTypeEnum type) {
+    private String label(LocationTypeEnum type) {
         if (type == null) return "الكل";
         return switch (type) {
             case INTERNATIONAL -> "خارجي";

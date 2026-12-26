@@ -1,7 +1,7 @@
 package com.rayandev.businesstrip.services;
 
 import com.rayandev.businesstrip.dtos.businessTripDto.*;
-import com.rayandev.businesstrip.entites.enums.BusinessTripTypeEnum;
+import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -11,7 +11,7 @@ public interface BusinessTripService {
 
     BusinessTripResponseDto createBusinessTrip(CreateBusinessTripRequestDto createBusinessTripRequestDto);
 
-    Page<BusinessTripResponseDto> getBusinessTrips(String search, BusinessTripTypeEnum type, Pageable pageable);
+    Page<BusinessTripResponseDto> getBusinessTrips(String search, LocationTypeEnum type, Pageable pageable);
 
     BusinessTripResponseDto getBusinessTripById(UUID id);
 
