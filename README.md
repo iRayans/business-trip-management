@@ -18,15 +18,16 @@ I built Intidabat to centralize these operations, reduce manual work, and accomm
 
 ## Features
 
-- **Employee records** — Search employees, review trip history, and deactivate employees while preserving past
-  assignments.
-- **Trip management** — Schedule domestic and international trips, assign participants, and record actual departure and
-  return dates.
-- **Conflict prevention** — If any participant is already on a trip in progress, the API rejects the entire start
-  request with `409 Conflict`.
-- **Overtime** — Register several months at once and prevent duplicate entries for the same employee and month.
-- **Dashboard and reports** — View annual statistics, download Arabic PDF reports for employees, trips, and overtime,
-  and export allowance balances to Excel.
+## Features
+
+- **Employee records** — Search employees, review trip history, and deactivate employees while preserving past assignments.
+- **Trip management** — Schedule domestic and international trips, assign participants, and record actual departure and return dates.
+- **Annual allowance tracking** — Calculate consumed and remaining travel days per employee, including trips spanning multiple calendar years.
+- **Conflict prevention** — Reject trip start requests with `409 Conflict` if any participant is already on an ongoing trip.
+- **Overtime management** — Configure annual quotas, allocate monthly seats, register multiple months at once, and prevent duplicate registrations and quota overruns.
+- **Leave management** — Record domestic and international leaves, detect overlapping leaves, and flag potential overtime conflicts.
+- **Employee availability** — View employees currently on leave, upcoming absences, and other employees on leave during a selected period.
+- **Dashboard and reports** — View annual statistics, generate Arabic PDF reports for employees, trips, and overtime, and export allowance balances to Excel.
 
 ### Annual allowance
 
