@@ -4,8 +4,8 @@ import com.rayandev.businesstrip.dtos.employeeDto.CreateEmployeeRequestDto;
 import com.rayandev.businesstrip.dtos.employeeDto.EmployeeResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.UpdateEmployeeRequestDto;
 import com.rayandev.businesstrip.entites.Employee;
-import com.rayandev.businesstrip.excpetions.EmployeeAlreadyExistsException;
-import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
+import com.rayandev.businesstrip.exceptions.ConflictException;
+import com.rayandev.businesstrip.exceptions.ResourceNotFoundException;
 import com.rayandev.businesstrip.mappers.EmployeeMapper;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.services.EmployeeService;
@@ -30,7 +30,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     public EmployeeResponseDto createEmployee(CreateEmployeeRequestDto employeeDto) {
         String employeeNumber = "EMP-" + employeeDto.getEmployeeNumber();
         if (employeeRepository.existsByEmployeeNumber(employeeDto.getEmployeeNumber())) {
-            throw new EmployeeAlreadyExistsException("Employee already exists");
+            throw new ConflictException("Employee already exists");
         }
         Employee employee = employeeMapper.toEntity(employeeDto);
         employee.setEmployeeNumber(employeeNumber);
@@ -82,7 +82,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     private Employee findEmployeeById(UUID id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee with id:" + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee with id:" + id + " not found"));
         return employee;
     }
 }

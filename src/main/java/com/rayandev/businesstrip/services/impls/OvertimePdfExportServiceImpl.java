@@ -2,7 +2,7 @@ package com.rayandev.businesstrip.services.impls;
 
 import com.rayandev.businesstrip.dtos.overtimeDto.OvertimeFilterDto;
 import com.rayandev.businesstrip.dtos.overtimeDto.OvertimeResponseDto;
-import com.rayandev.businesstrip.excpetions.PdfGenerationException;
+import com.rayandev.businesstrip.exceptions.PdfGenerationException;
 import com.rayandev.businesstrip.services.OvertimePdfExportService;
 import com.rayandev.businesstrip.services.OvertimeService;
 import lombok.RequiredArgsConstructor;

@@ -4,9 +4,8 @@ import com.rayandev.businesstrip.dtos.leaveDto.*;
 import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.entites.EmployeeLeave;
 import com.rayandev.businesstrip.entites.OvertimeEntry;
-import com.rayandev.businesstrip.excpetions.EmployeeLeaveNotFoundException;
-import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
-import com.rayandev.businesstrip.excpetions.InvalidLeaveDatesException;
+import com.rayandev.businesstrip.exceptions.ResourceNotFoundException;
+import com.rayandev.businesstrip.exceptions.BadRequestException;
 import com.rayandev.businesstrip.mappers.EmployeeLeaveMapper;
 import com.rayandev.businesstrip.repositories.EmployeeLeaveRepository;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
@@ -181,17 +180,17 @@ public class EmployeeLeaveServiceImpl implements EmployeeLeaveService {
 
     private EmployeeLeave findLeave(UUID id) {
         return employeeLeaveRepository.findById(id)
-                .orElseThrow(() -> new EmployeeLeaveNotFoundException("Employee " + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee " + id + " not found"));
     }
 
     private Employee findEmployee(UUID id) {
         return employeeRepository.findById(id)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee " + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee " + id + " not found"));
     }
 
     private void validateDates(LocalDate startDate, LocalDate endDate) {
         if (endDate.isBefore(startDate)) {
-            throw new InvalidLeaveDatesException("End date is before start date");
+            throw new BadRequestException("End date is before start date");
         }
     }
 

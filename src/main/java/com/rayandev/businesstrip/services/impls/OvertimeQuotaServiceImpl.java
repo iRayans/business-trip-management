@@ -5,7 +5,7 @@ import com.rayandev.businesstrip.dtos.overtimeDto.MonthlyOvertimeQuotaResponseDt
 import com.rayandev.businesstrip.dtos.overtimeDto.OvertimeQuotaResponseDto;
 import com.rayandev.businesstrip.entites.AnnualOvertimeQuota;
 import com.rayandev.businesstrip.entites.MonthlyOvertimeQuota;
-import com.rayandev.businesstrip.excpetions.QuotaException;
+import com.rayandev.businesstrip.exceptions.ConflictException;
 import com.rayandev.businesstrip.repositories.AnnualOvertimeQuotaRepository;
 import com.rayandev.businesstrip.repositories.MonthlyOvertimeQuotaRepository;
 import com.rayandev.businesstrip.repositories.OvertimeRepository;
@@ -35,7 +35,7 @@ public class OvertimeQuotaServiceImpl implements OvertimeQuotaService {
     public OvertimeQuotaResponseDto createQuota(CreateOvertimeQuotaRequestDto request) {
         int year = request.getYear();
         if (annualQuotaRepository.existsById(year)) {
-            throw new QuotaException("Overtime quota already exists.");
+            throw new ConflictException("Overtime quota already exists.");
         }
 
         long allocated = 0;
@@ -43,7 +43,7 @@ public class OvertimeQuotaServiceImpl implements OvertimeQuotaService {
             allocated += seats;
         }
         if (allocated > request.getTotalSeats()) {
-            throw new QuotaException("Monthly allocations exceed the annual quota.");
+            throw new ConflictException("Monthly allocations exceed the annual quota.");
         }
 
         AnnualOvertimeQuota annual = new AnnualOvertimeQuota();
@@ -68,7 +68,7 @@ public class OvertimeQuotaServiceImpl implements OvertimeQuotaService {
     @Override
     public OvertimeQuotaResponseDto getQuotaByYear(Integer year) {
         if (year == null || year < 1 || year > 9999) {
-            throw new QuotaException("Year must be between 1 and 9999.");
+            throw new ConflictException("Year must be between 1 and 9999.");
         }
         var annual = annualQuotaRepository.findById(year);
         int totalSeats = annual.map(AnnualOvertimeQuota::getTotalSeats).orElse(0);
@@ -117,14 +117,14 @@ public class OvertimeQuotaServiceImpl implements OvertimeQuotaService {
     @Override
     public void validateSeatAvailability(List<LocalDate> requestedDates, LocalDate currentOvertimeMonth) {
         if (requestedDates.isEmpty()) {
-            throw new QuotaException("Select at least one month.");
+            throw new ConflictException("Select at least one month.");
         }
 
         int year = requestedDates.getFirst().getYear();
         List<Integer> requestedMonths = new ArrayList<>();
         for (LocalDate date : requestedDates) {
             if (date.getYear() != year || date.getDayOfMonth() != 1) {
-                throw new QuotaException("Use the first day of each month in the same year.");
+                throw new ConflictException("Use the first day of each month in the same year.");
             }
             // An edit that stays in its original month already occupies a seat.
             if (!date.equals(currentOvertimeMonth)) {
@@ -134,7 +134,7 @@ public class OvertimeQuotaServiceImpl implements OvertimeQuotaService {
 
         var plan = getQuotaByYear(year);
         if (!plan.isConfigured()) {
-            throw new QuotaException("Configure the overtime quota for " + year + " first.");
+            throw new ConflictException("Configure the overtime quota for " + year + " first.");
         }
         List<Integer> fullMonths = new ArrayList<>();
         for (var month : plan.getMonths()) {
@@ -143,7 +143,7 @@ public class OvertimeQuotaServiceImpl implements OvertimeQuotaService {
             }
         }
         if (!fullMonths.isEmpty()) {
-            throw new QuotaException("No seats available for the selected months.");
+            throw new ConflictException("No seats available for the selected months.");
         }
     }
 }

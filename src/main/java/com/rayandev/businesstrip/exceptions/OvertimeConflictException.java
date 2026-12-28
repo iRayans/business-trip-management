@@ -1,4 +1,4 @@
-package com.rayandev.businesstrip.excpetions;
+package com.rayandev.businesstrip.exceptions;
 
 import java.util.List;
 

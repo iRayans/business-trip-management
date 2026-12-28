@@ -5,7 +5,7 @@ import com.rayandev.businesstrip.dtos.employeeDto.EmployeeAllowanceResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.EmployeeTripHistoryResponseDto;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.Employee;
-import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
+import com.rayandev.businesstrip.exceptions.ResourceNotFoundException;
 import com.rayandev.businesstrip.mappers.BusinessTripMapper;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.TripAssignmentRepository;
@@ -110,7 +110,7 @@ public class EmployeeAllowanceService {
 
     private Employee findEmployeeById(UUID id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee with id:" + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee with id:" + id + " not found"));
         return employee;
     }
 }

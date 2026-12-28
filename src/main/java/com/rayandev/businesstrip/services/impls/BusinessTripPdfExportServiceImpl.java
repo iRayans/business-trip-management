@@ -4,8 +4,8 @@ import com.rayandev.businesstrip.dtos.businessTripDto.BusinessTripResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.EmployeeResponseDto;
 import com.rayandev.businesstrip.dtos.employeeDto.EmployeesAssignedToTripDto;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
-import com.rayandev.businesstrip.excpetions.BusinessTripNotCompletedException;
-import com.rayandev.businesstrip.excpetions.PdfGenerationException;
+import com.rayandev.businesstrip.exceptions.ConflictException;
+import com.rayandev.businesstrip.exceptions.PdfGenerationException;
 import com.rayandev.businesstrip.services.BusinessTripPdfExportService;
 import com.rayandev.businesstrip.services.TripAssignmentService;
 import lombok.RequiredArgsConstructor;
@@ -41,7 +41,7 @@ public class BusinessTripPdfExportServiceImpl implements BusinessTripPdfExportSe
         List<EmployeeResponseDto> employees = employeesAssignedToTrip.getEmployees();
 
         if (businessTrip.getStatus() != BusinessTripStatusEnum.COMPLETED) {
-            throw new BusinessTripNotCompletedException(
+            throw new ConflictException(
                     "Only completed business trips can be exported as PDF."
             );
         }

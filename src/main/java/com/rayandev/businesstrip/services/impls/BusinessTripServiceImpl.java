@@ -4,7 +4,7 @@ import com.rayandev.businesstrip.dtos.businessTripDto.*;
 import com.rayandev.businesstrip.entites.BusinessTrip;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
 import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
-import com.rayandev.businesstrip.excpetions.*;
+import com.rayandev.businesstrip.exceptions.*;
 import com.rayandev.businesstrip.mappers.BusinessTripMapper;
 import com.rayandev.businesstrip.repositories.BusinessTripRepository;
 import com.rayandev.businesstrip.services.BusinessTripService;
@@ -28,7 +28,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
     @Override
     public BusinessTripResponseDto createBusinessTrip(CreateBusinessTripRequestDto createBusinessTripRequestDto) {
         if (businessTripRepository.existsByDecisionNumber(createBusinessTripRequestDto.getDecisionNumber())) {
-            throw new DecisionNumberAlreadyExistsException("Decision Number already exists");
+            throw new ConflictException("Decision Number already exists");
         }
         BusinessTrip businessTrip = businessTripMapper.toEntity(createBusinessTripRequestDto);
         businessTrip.setStatus(BusinessTripStatusEnum.SCHEDULED);
@@ -61,7 +61,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
         BusinessTrip existingTrip = getBusinessTrip(id);
 
         if (existingTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
-            throw new InvalidTripStatusException(
+            throw new ConflictException(
                     "Only scheduled business trips can be updated"
             );
         }
@@ -83,13 +83,13 @@ public class BusinessTripServiceImpl implements BusinessTripService {
         BusinessTrip businessTrip = getBusinessTrip(id);
 
         if (businessTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
-            throw new InvalidTripStatusException(
+            throw new ConflictException(
                     "Only scheduled trips can be started"
             );
         }
 
         if (businessTripRepository.existsConflictingOngoingTrip(id)) {
-            throw new EmployeePartOfOngoingTripException(
+            throw new ConflictException(
                     "Cannot start this trip because one or more assigned employees "
                             + "are currently participating in another ongoing trip"
             );
@@ -106,7 +106,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
         BusinessTrip businessTrip = getBusinessTrip(id);
 
         if (businessTrip.getStatus() != BusinessTripStatusEnum.IN_PROGRESS) {
-            throw new InvalidTripStatusException(
+            throw new ConflictException(
                     "Only in-progress trips can be completed"
             );
         }
@@ -123,14 +123,14 @@ public class BusinessTripServiceImpl implements BusinessTripService {
 
     private BusinessTrip getBusinessTrip(UUID id) {
         return businessTripRepository.findById(id)
-                .orElseThrow(() -> new BusinessTripNotFoundException("BusinessTrip not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("BusinessTrip not found"));
 
     }
 
     private void validateTripDates(LocalDate startDate, LocalDate endDate) {
         if (startDate != null && endDate != null
                 && endDate.isBefore(startDate)) {
-            throw new InvalidTripDateException(
+            throw new BadRequestException(
                     "End date cannot be before start date"
             );
         }
