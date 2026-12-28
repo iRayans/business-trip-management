@@ -4,9 +4,8 @@ import com.rayandev.businesstrip.dtos.overtimeDto.*;
 import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.entites.OvertimeEntry;
 import com.rayandev.businesstrip.entites.enums.EmployeeTypeEnum;
-import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
-import com.rayandev.businesstrip.excpetions.OvertimeEligibilityException;
-import com.rayandev.businesstrip.excpetions.OvertimeNotFoundException;
+import com.rayandev.businesstrip.exceptions.ResourceNotFoundException;
+import com.rayandev.businesstrip.exceptions.ConflictException;
 import com.rayandev.businesstrip.mappers.OvertimeMapper;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.OvertimeRepository;
@@ -23,7 +22,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 import java.util.List;
 import java.util.TreeSet;
-import com.rayandev.businesstrip.excpetions.OvertimeConflictException;
+import com.rayandev.businesstrip.exceptions.OvertimeConflictException;
 
 @Slf4j
 @Service
@@ -81,7 +80,7 @@ public class OvertimeServiceImpl implements OvertimeService {
 
     private OvertimeEntry requireEntry(UUID id) {
         return overtimeRepository.findById(id).orElseThrow(() ->
-                new OvertimeNotFoundException("Overtime entry not found: " + id));
+                new ResourceNotFoundException("Overtime entry not found: " + id));
     }
 
     @Override
@@ -116,9 +115,9 @@ public class OvertimeServiceImpl implements OvertimeService {
     private Employee requireCivilian(UUID id) {
         // Serialize all application writes targeting this employee until commit.
         Employee employee = employeeRepository.findForOvertime(id)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee not found: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found: " + id));
         if (employee.getEmployeeType() != EmployeeTypeEnum.CIVILIAN) {
-            throw new OvertimeEligibilityException("Only civilian employees are eligible for overtime.");
+            throw new ConflictException("Only civilian employees are eligible for overtime.");
         }
         return employee;
     }

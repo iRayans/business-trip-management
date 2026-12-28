@@ -3,8 +3,8 @@ package com.rayandev.businesstrip.services.impls;
 import com.rayandev.businesstrip.dtos.employeeDto.reports.EmployeeTripReportDto;
 import com.rayandev.businesstrip.dtos.employeeDto.reports.EmployeeTripReportRequestDto;
 import com.rayandev.businesstrip.entites.enums.LocationTypeEnum;
-import com.rayandev.businesstrip.excpetions.EmployeeNotFoundException;
-import com.rayandev.businesstrip.excpetions.PdfGenerationException;
+import com.rayandev.businesstrip.exceptions.ResourceNotFoundException;
+import com.rayandev.businesstrip.exceptions.PdfGenerationException;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.projections.EmployeeTripReportProjection;
 import com.rayandev.businesstrip.services.EmployeeTripPdfExportService;
@@ -45,7 +45,7 @@ public class EmployeeTripPdfExportServiceImpl implements EmployeeTripPdfExportSe
 
         List<EmployeeTripReportDto> reports = ids.stream().map(id -> {
             var rows = grouped.get(id);
-            if (rows == null) throw new EmployeeNotFoundException("Employee not found: " + id);
+            if (rows == null) throw new ResourceNotFoundException("Employee not found: " + id);
             return EmployeeTripReportCalculator.calculate(rows, year, request.type());
         }).toList();
 

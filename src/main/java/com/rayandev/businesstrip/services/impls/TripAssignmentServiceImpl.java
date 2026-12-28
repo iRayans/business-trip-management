@@ -7,7 +7,7 @@ import com.rayandev.businesstrip.entites.Employee;
 import com.rayandev.businesstrip.entites.EmployeeBusinessTripId;
 import com.rayandev.businesstrip.entites.TripAssignment;
 import com.rayandev.businesstrip.entites.enums.BusinessTripStatusEnum;
-import com.rayandev.businesstrip.excpetions.*;
+import com.rayandev.businesstrip.exceptions.*;
 import com.rayandev.businesstrip.mappers.TripAssignmentMapper;
 import com.rayandev.businesstrip.repositories.BusinessTripRepository;
 import com.rayandev.businesstrip.repositories.EmployeeRepository;
@@ -41,16 +41,16 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
 
 
         if (employees.size() != requestDto.getEmployeeIds().size()) {
-            throw new EmployeeNotFoundException(
+            throw new ResourceNotFoundException(
                     "One or more employees were not found");
         }
 
         if (employees.stream().anyMatch(emp -> !emp.isActive())) {
-            throw new EmployeeNotActiveException("Inactive employee found");
+            throw new ConflictException("Inactive employee found");
         }
 
         if (businessTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
-            throw new InvalidTripStatusException(
+            throw new ConflictException(
                     "Employees can only be assigned to scheduled trips");
         }
 
@@ -66,7 +66,7 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
                     new EmployeeBusinessTripId(employee.getId(), requestDto.getBusinessTripId());
 
             if (tripAssignmentRepository.existsById(assignmentId)) {
-                throw new TripAssignmentAlreadyExistsException(
+                throw new BadRequestException(
                         "Employee is already assigned to this trip"
                 );
             }
@@ -99,10 +99,10 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
         EmployeeBusinessTripId employeeBusinessTripId = new EmployeeBusinessTripId(employee.getId(), businessTrip.getId());
 
         if (!tripAssignmentRepository.existsById(employeeBusinessTripId)) {
-            throw new TripAssignmentNotFoundException("Employee is not assigned to this business trip");
+            throw new ResourceNotFoundException("Employee is not assigned to this business trip");
         }
         if (businessTrip.getStatus() != BusinessTripStatusEnum.SCHEDULED) {
-            throw new InvalidTripStatusException(
+            throw new ConflictException(
                     "Employees can only be removed from scheduled trips");
         }
         tripAssignmentRepository.deleteById(employeeBusinessTripId);
@@ -115,12 +115,12 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
     }
 
     private BusinessTrip getBusinessTrip(UUID businessTripId) {
-        return businessTripRepository.findById(businessTripId).orElseThrow(() -> new BusinessTripNotFoundException("Business Trip not found"));
+        return businessTripRepository.findById(businessTripId).orElseThrow(() -> new ResourceNotFoundException("Business Trip not found"));
     }
 
     private Employee findEmployeeById(UUID id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee with id:" + id + " not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee with id:" + id + " not found"));
         return employee;
     }
 
