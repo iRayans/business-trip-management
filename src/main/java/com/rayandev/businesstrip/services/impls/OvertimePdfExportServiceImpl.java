@@ -6,6 +6,7 @@ import com.rayandev.businesstrip.excpetions.PdfGenerationException;
 import com.rayandev.businesstrip.services.OvertimePdfExportService;
 import com.rayandev.businesstrip.services.OvertimeService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.openpdf.text.Document;
 import org.openpdf.text.DocumentException;
 import org.openpdf.text.Font;
@@ -22,6 +23,7 @@ import java.time.format.TextStyle;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class OvertimePdfExportServiceImpl implements OvertimePdfExportService {
@@ -186,6 +188,7 @@ public class OvertimePdfExportServiceImpl implements OvertimePdfExportService {
             );
         }
 
+        log.info("Overtime PDF report generated: entryCount={}", entries.size());
         return output.toByteArray();
     }
 }

@@ -2,6 +2,7 @@ package com.rayandev.businesstrip.services.impls;
 
 import com.rayandev.businesstrip.dtos.dashboardDto.EmployeeAllowanceOverviewResponseDto;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -12,6 +13,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmployeeAllowanceExportService {
@@ -100,6 +102,8 @@ public class EmployeeAllowanceExportService {
 
             // Convert workbook into bytes
             workbook.write(outputStream);
+            log.info("Annual allowance Excel report generated: year={}, employeeCount={}",
+                    year, employeeAllowanceList.size());
             return outputStream.toByteArray();
 
         } catch (IOException e) {

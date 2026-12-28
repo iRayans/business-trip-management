@@ -15,6 +15,7 @@ import com.rayandev.businesstrip.repositories.TripAssignmentRepository;
 import com.rayandev.businesstrip.services.TripAssignmentService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class TripAssignmentServiceImpl implements TripAssignmentService {
@@ -73,6 +75,10 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
 
         }
         tripAssignmentRepository.saveAll(assignments);
+        for (Employee employee : employees) {
+            log.info("Employee assigned to trip: employeeId={}, tripId={}",
+                    employee.getId(), requestDto.getBusinessTripId());
+        }
 
     }
 
@@ -100,6 +106,7 @@ public class TripAssignmentServiceImpl implements TripAssignmentService {
                     "Employees can only be removed from scheduled trips");
         }
         tripAssignmentRepository.deleteById(employeeBusinessTripId);
+        log.info("Employee removed from trip: employeeId={}, tripId={}", employeeId, businessTripId);
 
     }
 

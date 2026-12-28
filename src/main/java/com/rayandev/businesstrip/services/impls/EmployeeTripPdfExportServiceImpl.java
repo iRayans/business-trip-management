@@ -9,6 +9,7 @@ import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.projections.EmployeeTripReportProjection;
 import com.rayandev.businesstrip.services.EmployeeTripPdfExportService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.openpdf.text.Document;
 import org.openpdf.text.DocumentException;
 import org.openpdf.text.Font;
@@ -24,6 +25,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmployeeTripPdfExportServiceImpl implements EmployeeTripPdfExportService {
@@ -47,7 +49,10 @@ public class EmployeeTripPdfExportServiceImpl implements EmployeeTripPdfExportSe
             return EmployeeTripReportCalculator.calculate(rows, year, request.type());
         }).toList();
 
-        return render(reports, year, request.type());
+        byte[] report = render(reports, year, request.type());
+        log.info("Employee trip PDF report generated: employeeCount={}, year={}, type={}",
+                reports.size(), year, request.type());
+        return report;
     }
 
     private byte[] render(List<EmployeeTripReportDto> reports, Integer year, LocationTypeEnum type) {
