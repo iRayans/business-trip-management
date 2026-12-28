@@ -11,6 +11,7 @@ import com.rayandev.businesstrip.repositories.MonthlyOvertimeQuotaRepository;
 import com.rayandev.businesstrip.repositories.OvertimeRepository;
 import com.rayandev.businesstrip.services.OvertimeQuotaService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +21,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -58,6 +60,8 @@ public class OvertimeQuotaServiceImpl implements OvertimeQuotaService {
             months.add(quota);
         }
         monthlyQuotaRepository.saveAll(months);
+        log.info("Overtime quota created: year={}, totalSeats={}, allocatedSeats={}",
+                year, request.getTotalSeats(), allocated);
         return getQuotaByYear(year);
     }
 

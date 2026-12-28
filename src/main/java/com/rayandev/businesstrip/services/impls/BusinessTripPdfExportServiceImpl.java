@@ -9,6 +9,7 @@ import com.rayandev.businesstrip.excpetions.PdfGenerationException;
 import com.rayandev.businesstrip.services.BusinessTripPdfExportService;
 import com.rayandev.businesstrip.services.TripAssignmentService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.openpdf.text.Document;
 import org.openpdf.text.Font;
 import org.openpdf.text.PageSize;
@@ -23,6 +24,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BusinessTripPdfExportServiceImpl implements BusinessTripPdfExportService {
@@ -79,6 +81,7 @@ public class BusinessTripPdfExportServiceImpl implements BusinessTripPdfExportSe
             throw new PdfGenerationException("Failed to generate PDF", e);
         }
 
+        log.info("Business trip PDF report generated: tripId={}, employeeCount={}", tripId, employees.size());
         return outputStream.toByteArray();
     }
 

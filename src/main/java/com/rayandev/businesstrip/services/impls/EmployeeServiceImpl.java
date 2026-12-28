@@ -11,12 +11,14 @@ import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.services.EmployeeService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmployeeServiceImpl implements EmployeeService {
@@ -33,6 +35,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee employee = employeeMapper.toEntity(employeeDto);
         employee.setEmployeeNumber(employeeNumber);
         employeeRepository.save(employee);
+        log.info("Employee created: employeeId={}, type={}", employee.getId(), employee.getEmployeeType());
         return employeeMapper.toDto(employee);
     }
 
@@ -57,6 +60,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Transactional
     public EmployeeResponseDto updateEmployee(UUID id, UpdateEmployeeRequestDto employeeDto) {
         Employee existingEmp = findEmployeeById(id);
+        boolean wasActive = existingEmp.isActive();
 
         existingEmp.setFirstName(employeeDto.getFirstName());
         existingEmp.setLastName(employeeDto.getLastName());
@@ -66,6 +70,11 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         employeeMapper.updateEntity(employeeDto, existingEmp);
         employeeRepository.flush();
+
+        log.info("Employee updated: employeeId={}", id);
+        if (wasActive != existingEmp.isActive()) {
+            log.info("Employee {}: employeeId={}", existingEmp.isActive() ? "activated" : "deactivated", id);
+        }
 
         return employeeMapper.toDto(existingEmp);
     }

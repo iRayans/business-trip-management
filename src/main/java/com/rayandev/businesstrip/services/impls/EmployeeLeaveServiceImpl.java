@@ -13,6 +13,7 @@ import com.rayandev.businesstrip.repositories.EmployeeRepository;
 import com.rayandev.businesstrip.repositories.OvertimeRepository;
 import com.rayandev.businesstrip.services.EmployeeLeaveService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -25,6 +26,7 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmployeeLeaveServiceImpl implements EmployeeLeaveService {
@@ -45,7 +47,9 @@ public class EmployeeLeaveServiceImpl implements EmployeeLeaveService {
         EmployeeLeave leave = employeeLeaveMapper.toEntity(dto);
         leave.setEmployee(employee);
 
-        return employeeLeaveMapper.toDto(employeeLeaveRepository.save(leave));
+        EmployeeLeave savedLeave = employeeLeaveRepository.save(leave);
+        log.info("Employee leave created: leaveId={}, employeeId={}", savedLeave.getId(), employee.getId());
+        return employeeLeaveMapper.toDto(savedLeave);
     }
 
     @Override
@@ -76,6 +80,7 @@ public class EmployeeLeaveServiceImpl implements EmployeeLeaveService {
 
         employeeLeaveRepository.flush();
 
+        log.info("Employee leave updated: leaveId={}, employeeId={}", id, employee.getId());
         return employeeLeaveMapper.toDto(leave);
     }
 
@@ -84,6 +89,7 @@ public class EmployeeLeaveServiceImpl implements EmployeeLeaveService {
     public void deleteLeave(UUID id) {
         EmployeeLeave leave = findLeave(id);
         employeeLeaveRepository.delete(leave);
+        log.info("Employee leave deleted: leaveId={}", id);
     }
 
     @Transactional(readOnly = true)

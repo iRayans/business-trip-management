@@ -10,6 +10,7 @@ import com.rayandev.businesstrip.repositories.BusinessTripRepository;
 import com.rayandev.businesstrip.services.BusinessTripService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BusinessTripServiceImpl implements BusinessTripService {
@@ -34,6 +36,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
 
 
         BusinessTrip savedTrip = businessTripRepository.save(businessTrip);
+        log.info("Business trip created: tripId={}, type={}", savedTrip.getId(), savedTrip.getType());
         return businessTripMapper.toDto(savedTrip);
     }
 
@@ -70,6 +73,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
 
         businessTripRepository.flush();
 
+        log.info("Business trip updated: tripId={}", id);
         return businessTripMapper.toDto(existingTrip);
     }
 
@@ -93,6 +97,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
 
         businessTrip.setActualStartDate(dto.getActualStartDate());
         businessTrip.setStatus(BusinessTripStatusEnum.IN_PROGRESS);
+        log.info("Business trip started: tripId={}", id);
     }
 
     @Override
@@ -113,6 +118,7 @@ public class BusinessTripServiceImpl implements BusinessTripService {
 
         businessTrip.setActualEndDate(dto.getActualEndDate());
         businessTrip.setStatus(BusinessTripStatusEnum.COMPLETED);
+        log.info("Business trip completed: tripId={}", id);
     }
 
     private BusinessTrip getBusinessTrip(UUID id) {

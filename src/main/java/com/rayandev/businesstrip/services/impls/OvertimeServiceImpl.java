@@ -13,6 +13,7 @@ import com.rayandev.businesstrip.repositories.OvertimeRepository;
 import com.rayandev.businesstrip.services.OvertimeService;
 import com.rayandev.businesstrip.services.OvertimeQuotaService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,7 @@ import java.util.List;
 import java.util.TreeSet;
 import com.rayandev.businesstrip.excpetions.OvertimeConflictException;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -57,19 +59,24 @@ public class OvertimeServiceImpl implements OvertimeService {
     @Override
     @Transactional
     public OvertimeResponseDto create(OvertimeRequestDto request) {
-        return save(new OvertimeEntry(), request);
+        OvertimeResponseDto response = save(new OvertimeEntry(), request);
+        log.info("Overtime entry created: overtimeId={}, employeeId={}", response.getId(), request.getEmployeeId());
+        return response;
     }
 
     @Override
     @Transactional
     public OvertimeResponseDto update(UUID id, OvertimeRequestDto request) {
-        return save(requireEntry(id), request);
+        OvertimeResponseDto response = save(requireEntry(id), request);
+        log.info("Overtime entry updated: overtimeId={}, employeeId={}", id, request.getEmployeeId());
+        return response;
     }
 
     @Override
     @Transactional
     public void delete(UUID id) {
         overtimeRepository.delete(requireEntry(id));
+        log.info("Overtime entry deleted: overtimeId={}", id);
     }
 
     private OvertimeEntry requireEntry(UUID id) {
@@ -91,7 +98,9 @@ public class OvertimeServiceImpl implements OvertimeService {
             entry.setOvertimeMonth(date);
             return entry;
         }).toList();
-        return overtimeRepository.saveAll(entries).stream().map(mapper::toDto).toList();
+        List<OvertimeResponseDto> responses = overtimeRepository.saveAll(entries).stream().map(mapper::toDto).toList();
+        log.info("Overtime entries created: employeeId={}, count={}", employee.getId(), responses.size());
+        return responses;
     }
 
     private OvertimeResponseDto save(OvertimeEntry entry, OvertimeRequestDto request) {
