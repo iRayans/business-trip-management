@@ -16,7 +16,6 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.Year;
 
 import static com.rayandev.businesstrip.constants.BusinessConstants.ANNUAL_ALLOWANCE;
 import static com.rayandev.businesstrip.constants.BusinessConstants.BUSINESS_ZONE;
@@ -34,50 +33,37 @@ public class DashboardServiceImpl implements DashboardService {
     @Transactional(readOnly = true)
     public DashboardSummaryResponseDto getDashboardSummary(Integer year) {
 
-        int selectedYear = year != null
-                ? year
-                : Year.now(BUSINESS_ZONE).getValue();
+        LocalDate today = LocalDate.now(BUSINESS_ZONE);
+        int selectedYear = year != null ? year : today.getYear();
 
         if (selectedYear < 1 || selectedYear > 9999) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Year must be between 1 and 9999"
-            );
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Year must be between 1 and 9999");
         }
 
         LocalDate yearStart = LocalDate.of(selectedYear, 1, 1);
         LocalDate yearEnd = LocalDate.of(selectedYear, 12, 31);
 
-        Instant yearStartInstant = yearStart
-                .atStartOfDay(BUSINESS_ZONE)
-                .toInstant();
+        Instant yearStartInstant = yearStart.atStartOfDay(BUSINESS_ZONE).toInstant();
+        Instant nextYearStartInstant = yearStart.plusYears(1).atStartOfDay(BUSINESS_ZONE).toInstant();
 
-        Instant nextYearStartInstant = yearStart
-                .plusYears(1)
-                .atStartOfDay(BUSINESS_ZONE)
-                .toInstant();
+        EmployeeStatisticsProjection employeeStats = employeeRepository.getEmployeeStatistics(today);
 
-        EmployeeStatisticsProjection employeeStats =
-                employeeRepository.getEmployeeStatistics();
+        TripStatisticsProjection tripStats = businessTripRepository.getTripStatistics(
+                yearStartInstant, nextYearStartInstant
+        );
 
-        TripStatisticsProjection tripStats =
-                businessTripRepository.getTripStatistics(
-                        yearStartInstant,
-                        nextYearStartInstant
-                );
-
-        AllowanceStatisticsProjection allowanceStats =
-                tripAssignmentRepository.getAllowanceStatistics(
-                        yearStart,
-                        yearEnd,
-                        ANNUAL_ALLOWANCE
-                );
+        AllowanceStatisticsProjection allowanceStats = tripAssignmentRepository.getAllowanceStatistics(
+                yearStart, yearEnd, ANNUAL_ALLOWANCE
+        );
 
         return new DashboardSummaryResponseDto(
                 selectedYear,
                 employeeStats.getTotalEmployees(),
                 employeeStats.getActiveEmployees(),
                 employeeStats.getInactiveEmployees(),
+                employeeStats.getAvailableEmployees(),
+                employeeStats.getEmployeesOnLeave(),
+                employeeStats.getEmployeesOnTrip(),
                 tripStats.getScheduledTrips(),
                 tripStats.getOngoingTrips(),
                 tripStats.getCompletedTrips(),
