@@ -97,4 +97,12 @@ public class EmployeeLeaveController {
     public LeaveStatisticsResponseDto getLeaveStatistics() {
         return employeeLeaveService.getLeaveStatistics();
     }
+
+    @GetMapping("/{employeeId}/leaves/summary")
+    public ResponseEntity<EmployeeLeaveSummaryResponseDto> getEmployeeLeaveSummary(
+            @PathVariable UUID employeeId,
+            @RequestParam(required = false) Integer year) {
+
+        return ResponseEntity.ok(employeeLeaveService.getEmployeeLeaveSummary(employeeId, year));
+    }
 }

@@ -27,4 +27,6 @@ public interface EmployeeLeaveService {
     OtherEmployeesOnLeaveResponseDto checkOtherEmployeesOnLeave(UUID employeeId, LocalDate startDate, LocalDate endDate);
 
     LeaveStatisticsResponseDto getLeaveStatistics();
+
+    EmployeeLeaveSummaryResponseDto getEmployeeLeaveSummary(UUID employeeId, Integer year);
 }

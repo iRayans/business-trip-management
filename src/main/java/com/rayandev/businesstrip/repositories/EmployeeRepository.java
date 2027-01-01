@@ -1,22 +1,22 @@
 package com.rayandev.businesstrip.repositories;
 
-import jakarta.persistence.LockModeType;
-import org.springframework.data.jpa.repository.Lock;
-import java.util.Optional;
-import com.rayandev.businesstrip.entites.enums.EmployeeTypeEnum;
 import com.rayandev.businesstrip.entites.Employee;
+import com.rayandev.businesstrip.entites.enums.EmployeeTypeEnum;
 import com.rayandev.businesstrip.repositories.projections.EmployeeAllowanceOverviewProjection;
 import com.rayandev.businesstrip.repositories.projections.EmployeeStatisticsProjection;
 import com.rayandev.businesstrip.repositories.projections.EmployeeTripReportProjection;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -118,4 +118,43 @@ public interface EmployeeRepository extends JpaRepository<Employee, UUID> {
             """)
     Page<Employee> findOvertimeCandidates(@Param("type") EmployeeTypeEnum type,
                                           @Param("term") String term, Pageable pageable);
+
+    @Query(value = """
+            WITH classified_employees AS (
+                SELECT
+                    e.is_active,
+                    CASE
+                        WHEN NOT e.is_active THEN 'INACTIVE'
+            
+                        WHEN EXISTS (
+                            SELECT 1
+                            FROM trip_assignments ta
+                            JOIN business_trips bt ON bt.id = ta.business_trip_id
+                            WHERE ta.employee_id = e.id
+                              AND bt.status = 'IN_PROGRESS'
+                              AND bt.actual_start_date <= :today
+                        ) THEN 'ON_TRIP'
+            
+                        WHEN EXISTS (
+                            SELECT 1
+                            FROM employee_leaves el
+                            WHERE el.employee_id = e.id
+                              AND :today BETWEEN el.start_date AND el.end_date
+                        ) THEN 'ON_LEAVE'
+            
+                        ELSE 'AVAILABLE'
+                    END AS availability
+            
+                FROM employees e
+            )
+            SELECT
+                COUNT(*) AS "totalEmployees",
+                COUNT(*) FILTER (WHERE is_active) AS "activeEmployees",
+                COUNT(*) FILTER (WHERE NOT is_active) AS "inactiveEmployees",
+                COUNT(*) FILTER (WHERE availability = 'AVAILABLE') AS "availableEmployees",
+                COUNT(*) FILTER (WHERE availability = 'ON_LEAVE') AS "employeesOnLeave",
+                COUNT(*) FILTER (WHERE availability = 'ON_TRIP') AS "employeesOnTrip"
+            FROM classified_employees
+            """, nativeQuery = true)
+    EmployeeStatisticsProjection getEmployeeStatistics(@Param("today") LocalDate today);
 }
